@@ -93,10 +93,6 @@
       white-space: nowrap;
       filter: drop-shadow(0 0 6px rgba(255,193,7,.25));
     }
-    .gold-icon-sep {
-      font-size: 10px;
-      opacity: .85;
-    }
 
     .brand-capsule-wrap {
       display: flex;
@@ -599,16 +595,11 @@
       display: grid;
       grid-template-columns: 1fr 340px 1fr;
       gap: 12px;
-      align-items: start;
+      align-items: stretch;
+      margin-bottom: 8px;
     }
 
-    /* SIDE COLUMNS */
-    .side-col {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-width: 0;
-    }
+    /* PREVIEW CARDS */
     .preview-card {
       background: #161b22;
       border: 1px solid #30363d;
@@ -627,82 +618,6 @@
       border: 1px solid #21262d;
     }
 
-    .side-cards {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .quad-card {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 10px;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 120px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.25);
-    }
-    .quad-card.span-2 {
-      grid-column: 1 / -1;
-      min-height: auto;
-    }
-    .quad-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-    .quad-title-group {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .quad-title-group span { font-size: 14px; }
-    .quad-title-group h3 {
-      margin: 0;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #e6edf3;
-      line-height: 1.2;
-    }
-    .quad-pill {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: #21262d;
-      color: #79c0ff;
-      border: 1px solid #30363d;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .quad-desc {
-      margin: 0 0 6px 0;
-      font-size: 11px;
-      line-height: 1.38;
-      color: #8b949e;
-    }
-    .quad-desc strong { color: #c9d1d9; }
-    .quad-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10px;
-      background: #0d1117;
-      padding: 1px 4px;
-      border-radius: 3px;
-      color: #f2cc60;
-      border: 1px solid #21262d;
-    }
-    .quad-footer-tag {
-      font-size: 10px;
-      color: #6e7681;
-      font-weight: 600;
-      border-top: 1px dashed #21262d;
-      padding-top: 4px;
-      margin-top: auto;
-    }
-
     /* CENTER COLUMN */
     .center-col {
       display: flex;
@@ -712,6 +627,7 @@
     }
     .settings-card {
       width: 100%;
+      height: 100%;
       background: #161b22;
       border: 1.5px solid #ffc107;
       border-radius: 14px;
@@ -719,6 +635,7 @@
       box-shadow: 0 0 20px rgba(255,193,7,.18), 0 6px 20px rgba(0,0,0,.5);
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
     }
     .settings-stage {
       background: #0d1117;
@@ -728,6 +645,7 @@
       align-items: center;
       justify-content: center;
       border: 1px solid #30363d;
+      flex: 1;
     }
     .settings-stage img {
       width: 100%;
@@ -897,118 +815,200 @@
       }
     }
 
-    /* MAIN DOWNLOAD CTA & SHA-256 HASH */
-    .download-cta-block {
-      display: flex;
+    /* BELL IN MERGER LINE */
+    .bell-center-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      padding: 0 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .2s ease, filter .2s ease, opacity .2s ease;
+      filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.7));
+    }
+    .bell-center-btn:hover {
+      transform: scale(1.3);
+    }
+    .bell-center-btn.paused {
+      opacity: 0.45;
+      filter: none;
+    }
+
+    /* CENTRAL WIDE BUTTON & MINI HASH IN SINGLE ROW */
+    .download-cell {
+      display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin-top: 8px;
-      margin-bottom: 3px;
-      gap: 3px;
+      gap: 2px;
     }
-    .btn-main-download {
+    .btn-main-wide {
+      background: linear-gradient(180deg, #2ea043 0%, #238636 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff !important;
+      padding: 6px 24px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(180deg, #2ea043 0%, #238636 100%);
-      color: #ffffff !important;
-      padding: 6px 20px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 800;
+      gap: 7px;
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 3px 12px rgba(46, 160, 67, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      transition: all 0.2s ease-in-out;
+      box-shadow: 0 3px 14px rgba(46, 160, 67, 0.45);
+      transition: all 0.2s ease;
       animation: stadium-wave 3.6s infinite ease-in-out;
+      animation-delay: 0.9s;
     }
-    .btn-main-download:hover {
+    .btn-main-wide:hover {
       background: linear-gradient(180deg, #3fb950 0%, #2ea043 100%);
-      box-shadow: 0 5px 16px rgba(46, 160, 67, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       transform: translateY(-1px);
-    }
-    .btn-main-download:active {
-      transform: translateY(1px);
-      box-shadow: 0 2px 6px rgba(46, 160, 67, 0.4);
+      box-shadow: 0 5px 18px rgba(46, 160, 67, 0.6);
     }
     .dl-icon {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
     }
 
-    /* HASH ROW (БЕЗ ОБВОДКИ) */
-    .hash-row {
+    .hash-row-mini {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      padding: 2px 4px;
-      font-size: 11px;
-      color: #8b949e;
+      gap: 4px;
       cursor: pointer;
       user-select: none;
-      transition: all 0.2s ease;
-    }
-    .hash-label {
-      font-weight: 700;
-      color: #8b949e;
-      text-transform: uppercase;
-      font-size: 10px;
-      letter-spacing: 0.5px;
+      font-size: 9px;
+      color: #6e7681;
+      padding: 0 2px;
+      max-width: 240px;
       transition: color 0.2s ease;
     }
-    .hash-code {
+    .hash-mini-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 8.5px;
+      letter-spacing: 0.4px;
+    }
+    .hash-mini-code {
       font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
       color: #7ee787;
-      font-size: 11px;
-      background: transparent;
-      border: none;
-      padding: 0;
-      word-break: break-all;
-      transition: all 0.2s ease;
+      font-size: 8.5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 185px;
+      display: inline-block;
+      transition: color 0.2s ease;
     }
-    .hash-row:hover .hash-code {
+    .hash-row-mini:hover .hash-mini-code {
       color: #58a6ff;
+      text-decoration: underline;
     }
-    .hash-row.copied .hash-label {
+    .hash-row-mini.copied .hash-mini-label,
+    .hash-row-mini.copied .hash-mini-code {
       color: #3fb950;
-    }
-    .hash-row.copied .hash-code {
-      color: #3fb950;
-      text-shadow: 0 0 6px rgba(63, 185, 80, 0.4);
     }
 
-    /* MUTE/UNMUTE BUTTON */
-    .mute-toggle-btn {
-      background: rgba(33, 38, 45, 0.7);
-      border: 1px solid #30363d;
-      color: #c9d1d9;
-      padding: 2px 7px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 11px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-left: 6px;
-      transition: all 0.15s ease;
+    /* EXPANDED SIDE CARDS TO FLUSH MATCH CENTER HEIGHT */
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      height: 100%;
     }
-    .mute-toggle-btn:hover {
-      background: #30363d;
-      color: #ffd700;
-      border-color: #ffd700;
+    .side-cards {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: 9px;
+      height: 100%;
+    }
+    .quad-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all .2s;
+    }
+    .quad-card:hover {
+      border-color: #58a6ff;
+      transform: translateY(-1px);
+      background: #19202c;
+    }
+    .quad-card.span-2 {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .quad-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .quad-title-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .quad-title-group span { font-size: 13px; }
+    .quad-title-group h3 {
+      margin: 0;
+      font-size: 12.6px;
+      color: #fff;
+      font-weight: 700;
+    }
+    .quad-pill {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #21262d;
+      color: #79c0ff;
+      border: 1px solid #30363d;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .quad-desc {
+      margin: 0 0 6px 0;
+      font-size: 11.2px;
+      color: #8b949e;
+      line-height: 1.44;
+    }
+    .quad-desc strong {
+      color: #e6edf3;
+    }
+    .quad-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.5px;
+      background: #0d1117;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #f2cc60;
+      border: 1px solid #21262d;
+    }
+    .quad-footer-tag {
+      font-size: 10.2px;
+      color: #79c0ff;
+      border-top: 1px dashed #21262d;
+      padding-top: 5px;
+      margin-top: auto;
     }
   </style>
 </head>
 
 <body>
-<audio id="schedrykAudio" src="schedryk.mp3" preload="auto" loop></audio>
+  <audio id="schedrykAudio" src="schedryk.mp3" preload="auto" loop></audio>
 
 <div class="container">
 
@@ -1048,9 +1048,8 @@
 
     <div class="merger-clean-line">
       <span class="gold-text-clean">ALERTCHECKER</span>
-      <span class="gold-icon-sep">💥</span>
+      <button id="muteBtn" class="bell-center-btn" title="Вимкнути / увімкнути музику «Щедрик»" aria-label="Щедрик">🔔</button>
       <span class="gold-text-clean">SVITLOCHECKER</span>
-      <button id="muteBtn" class="mute-toggle-btn" title="Вимкнути/увімкнути Щедрик" aria-label="Звук Щедрик"><span id="muteIcon">🔔</span> <span id="muteText" style="font-size:10px;">Щедрик</span></button>
     </div>
 
     <div class="brand-capsule-wrap">
@@ -1095,7 +1094,7 @@
       ДТЕК, YASNO, ЦЕК, Обленерго — графіки відключень світла, 4 стилі оформлення та скрін розкладу для Windows.
     </div>
 
-    <!-- BUTTONS -->
+    <!-- BUTTONS: ВСІ В ОДИН РЯД, ЗАВАНТАЖИТИ ПО ЦЕНТРУ САМА ШИРОКА + МЕЛКИЙ ХЕШ -->
     <div class="btn-group">
       <!-- 1. SMARTSCREEN -->
       <details class="smartscreen-inline">
@@ -1127,19 +1126,33 @@
         </div>
       </details>
 
-      <!-- 2. ITCH.IO -->
+      <!-- 2. ITCH.IO (КОМПАКТНІША) -->
       <a href="https://devmihey.itch.io/svitloalertchecker" target="_blank" rel="noopener" class="btn btn-itch" title="Проєкт у топі чартів Itch.io">
-        ⬇ ТОП у чартах по Україні · Itch.io
+        ⬇ ТОП · Itch.io
       </a>
 
-      <!-- 3. GITHUB REPO -->
+      <!-- 3. ЦЕНТРАЛЬНА САМА ШИРОКА КНОПКА ЗАВАНТАЖИТИ + МЕЛКИЙ ХЕШ НА ШИРИНУ КНОПКИ -->
+      <div class="download-cell">
+        <a href="https://github.com/DEVMIHEY/SvitloAlertChecker/releases/latest" target="_blank" rel="noopener" class="btn btn-main-wide" title="Завантажити SvitloAlertChecker.exe">
+          <svg class="dl-icon" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/>
+          </svg>
+          <span>Завантажити <strong id="appVersion">v5.5.5.7</strong></span>
+        </a>
+        <div class="hash-row-mini" id="hashContainer" title="SHA-256 (клікніть для копіювання)">
+          <span class="hash-mini-label" id="hashLabel">SHA-256:</span>
+          <code class="hash-mini-code" id="fileHash">6b60aef31ad407bde5dfaea1ec654b0c44cc58fa6bd3334e55eded733e317c3a</code>
+        </div>
+      </div>
+
+      <!-- 4. GITHUB REPO -->
       <a href="https://github.com/DEVMIHEY/SvitloAlertChecker" target="_blank" rel="noopener" class="btn btn-repo-icon" title="Репозиторій на GitHub">
         <svg class="github-svg-icon" viewBox="0 0 16 16">
           <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
         </svg>
       </a>
 
-      <!-- 4. TELEGRAM -->
+      <!-- 5. TELEGRAM -->
       <a class="telegram-suggestions" href="https://t.me/+GJcw40ZlYadkNzIy" target="_blank" rel="noopener noreferrer" aria-label="Telegram — пропозиції та ідеї для наступних оновлень" title="Telegram: пропозиції та ідеї для наступних оновлень">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M21.9 4.6 18.6 20c-.25 1.1-.9 1.35-1.8.85l-5-3.7-2.4 2.3c-.27.27-.5.5-1 .5l.35-5.1 9.3-8.4c.4-.35-.1-.55-.6-.2L6 13.4l-4.9-1.55c-1.05-.33-1.07-1.05.22-1.55L20.5 3.1c.87-.32 1.63.2 1.4 1.5Z"/>
@@ -1147,7 +1160,7 @@
         <span class="telegram-tooltip">Є ідея або побажання? Надішліть пропозицію — цікаві ідеї розглядаються для найближчих оновлень!</span>
       </a>
 
-      <!-- 5. DISCLAIMER -->
+      <!-- 6. DISCLAIMER -->
       <details class="disclaimer-inline">
         <summary class="disclaimer-inline-summary">
           <span>🛡️ Дисклеймер · AS IS</span>
@@ -1200,22 +1213,6 @@
           </p>
         </div>
       </details>
-    </div>
-
-    <!-- MAIN DOWNLOAD CTA & SHA-256 HASH (НИЖЕ І ПО ЦЕНТРУ) -->
-    <div class="download-cta-block">
-      <a href="https://github.com/DEVMIHEY/SvitloAlertChecker/releases/latest" target="_blank" rel="noopener" class="btn-main-download" title="Завантажити SvitloAlertChecker.exe">
-        <svg class="dl-icon" viewBox="0 0 20 20" fill="currentColor">
-          <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/>
-        </svg>
-        <strong id="appVersion">v5.5.5.7</strong>
-      </a>
-
-      <!-- ХЕШ БЕЗ ОБВОДКИ І БЕЗ ЗАЙВОГО ТЕКСТУ, КЛІКАБЕЛЬНИЙ ДЛЯ КОПІЮВАННЯ -->
-      <div class="hash-row" id="hashContainer" title="Клікніть, щоб скопіювати SHA-256">
-        <span class="hash-label" id="hashLabel">SHA-256:</span>
-        <code class="hash-code" id="fileHash">6b60aef31ad407bde5dfaea1ec654b0c44cc58fa6bd3334e55eded733e317c3a</code>
-      </div>
     </div>
 
     <!-- PRESS CENTER -->
@@ -1276,7 +1273,6 @@
       <div class="preview-card">
         <img src="screenshots/preview1.png" alt="SvitloAlertChecker — панель світла та тривоги">
       </div>
-
       <div class="side-cards">
         <div class="quad-card">
           <div>
@@ -1284,9 +1280,9 @@
               <div class="quad-title-group"><span>⚡</span><h3>Графіки без збоїв</h3></div>
               <span class="quad-pill">ДТЕК · YASNO</span>
             </div>
-            <p class="quad-desc"><strong>Прямі джерела та дзеркала.</strong> Авто або <strong>ручний вибір джерела</strong>, черга <strong>(1.1–6.2)</strong>, <strong>6 / 24 год</strong> по кліку, 5-хв індикатор і мітка <strong>«Завтра ⚡»</strong>.</p>
+            <p class="quad-desc"><strong>Прямі джерела та дзеркала.</strong> Автоматичний або надійний <strong>ручний вибір джерела</strong>, точний вибір черги <strong>(1.1–6.2)</strong>, перемикання <strong>6 або 24 години</strong> в один клік, динамічний 5-хвилинний таймер зворотного відліку та зручна позначка <strong>«Завтра ⚡»</strong> при публікації свіжого розкладу.</p>
           </div>
-          <div class="quad-footer-tag">⏱️ Оновлення кожні 5 хв · Сьогодні та завтра</div>
+          <div class="quad-footer-tag">⏱️ Оновлення кожні 5 хв · Розклад на сьогодні та завтра</div>
         </div>
 
         <div class="quad-card">
@@ -1295,9 +1291,9 @@
               <div class="quad-title-group"><span>🛡️</span><h3>136 районів</h3></div>
               <span class="quad-pill">Жовта / Червона</span>
             </div>
-            <p class="quad-desc"><strong>Точний радар загроз.</strong> Окремий район або область. <strong>Жовта підвищена небезпека</strong>, <strong>Червона тривога</strong> та зелений <strong>Відбій</strong> як в оф. додатку. Кнопка <strong>+</strong> для кількох міст.</p>
+            <p class="quad-desc"><strong>Точний радар небезпек.</strong> Вибір конкретного району або моніторинг усієї області. Чітка градація загроз: <strong>Жовта підвищена небезпека</strong>, <strong>Червона тривога</strong> та зелений <strong>Відбій</strong> як в офіційному додатку. Кнопка <strong>+</strong> дозволяє легко моніторити кілька регіонів одночасно.</p>
           </div>
-          <div class="quad-footer-tag">🚨 Автооновлення кожні 3 секунди · Без дублів</div>
+          <div class="quad-footer-tag">🚨 Радар кожні 3 секунди · Без дублів та хибних вікон</div>
         </div>
 
         <div class="quad-card span-2">
@@ -1306,7 +1302,7 @@
               <div class="quad-title-group"><span>🧘</span><h3>Режим «Антипанік» та Click-Through</h3></div>
               <span class="quad-pill">Тільки іконки</span>
             </div>
-            <p class="quad-desc"><strong>Мінімум шуму.</strong> У треї з'являються 2 іконки. Тривога спливає лише на <strong>5 сек</strong>, а розклад світла — на <strong>3 сек за 30 та 5 хв</strong> до вимкнення чи увімкнення. Режим <strong>Click-Through</strong> для роботи та ігор.</p>
+            <p class="quad-desc"><strong>Максимальний спокій та ергономіка.</strong> Спеціальний режим для тих, кого втомлюють зайві вікна на екрані: у треї з'являються 2 компактні іконки. Тривога спливає лише на <strong>5 секунд</strong>, а розклад світла — коротким віконцем на <strong>3 секунди за 30 та 5 хвилин</strong> до вимкнення чи подачі струму.<br>Режим <strong>Click-Through (наскрізний клік)</strong> дозволяє закріпити віджет поверх усіх програм: курсор миші проходить крізь нього, тому панель не заважає геймінгу, кодингу та повсякденній роботі.</p>
           </div>
           <div class="quad-footer-tag">🎮 Поверх усіх вікон · Наскрізний клік · Розумне приглушення</div>
         </div>
@@ -1331,7 +1327,6 @@
       <div class="preview-card">
         <img src="screenshots/preview2.png" alt="SvitloAlertChecker — відбій, стилі та шкала">
       </div>
-
       <div class="side-cards">
         <div class="quad-card">
           <div>
@@ -1339,9 +1334,9 @@
               <div class="quad-title-group"><span>🎨</span><h3>Стилі та позиція</h3></div>
               <span class="quad-pill">4 стилі · 85–175%</span>
             </div>
-            <p class="quad-desc"><strong>Графіт</strong>, <strong>Кромка (OLED)</strong>, <strong>Стрічка</strong>, <strong>Лінія</strong>. Режим <strong>Стовпчик / Рядок</strong>, масштаб, прозорість <strong>10–90%</strong>, перетягування та Flash Screen.</p>
+            <p class="quad-desc"><strong>Індивідуальний вигляд.</strong> 4 фірмові теми: <strong>Графіт</strong>, <strong>Кромка (OLED)</strong>, <strong>Стрічка</strong> та мінімалістична <strong>Лінія</strong>. Режими <strong>Стовпчик / Рядок</strong>, масштабування <strong>85–175%</strong>, плавна прозорість <strong>10–90%</strong>, перетягування у будь-який кут та яскравий <strong>Flash Screen</strong> спалах на події.</p>
           </div>
-          <div class="quad-footer-tag">✨ Світловий спалах по краях на події</div>
+          <div class="quad-footer-tag">✨ Світловий спалах по краях екрана · OLED оптимізація</div>
         </div>
 
         <div class="quad-card">
@@ -1350,7 +1345,7 @@
               <div class="quad-title-group"><span>🔊</span><h3>Звуки та власні .wav</h3></div>
               <span class="quad-pill">Щедрик · .wav</span>
             </div>
-            <p class="quad-desc">Звук на <strong>Жовту</strong>, <strong>Червону</strong>, посилення й <strong>Відбій</strong> (Червона → Жовта тихо). Системний <strong>Beep</strong>, <strong>«Щедрик»</strong> або свої <span class="quad-code">.wav</span> у папці 📁.</p>
+            <p class="quad-desc"><strong>Гнучке аудіосповіщення.</strong> Окремі звукові сигнали на <strong>Жовту загрозу</strong>, <strong>Червону тривогу</strong>, посилення небезпеки та довгоочікуваний <strong>Відбій</strong> (з Червоної на Жовту — м'яко й тихо). Системний <strong>Beep</strong>, різдвяна мелодія <strong>«Щедрик»</strong> або власні аудіофайли <span class="quad-code">.wav</span> у папці утиліти.</p>
           </div>
           <div class="quad-footer-tag">📁 <span class="quad-code">alert_red</span> · <span class="quad-code">alert_clear</span> · <span class="quad-code">light_soon</span></div>
         </div>
@@ -1361,9 +1356,9 @@
               <div class="quad-title-group"><span>📸</span><h3>Скрін у 1 клік, оператори та оновлення</h3></div>
               <span class="quad-pill">Portable .exe</span>
             </div>
-            <p class="quad-desc"><strong>Усе під рукою.</strong> Кнопка камери копіює картку розкладу й тривог у буфер (<span class="quad-code">Ctrl+V</span> у Telegram / Viber). Підтримка <strong>YASNO</strong>, <strong>ДТЕК</strong>, <strong>ЦЕК</strong> та всіх <strong>Обленерго України</strong>, автозапуск Windows і оновлення з GitHub в 1 клік.</p>
+            <p class="quad-desc"><strong>Повний комфорт та автономність.</strong> Вбудована кнопка камери миттєво генерує стильну картку розкладу світла та стану тривог і копіює її у буфер обміну — діліться графіком із рідними чи в робочих чатах (<span class="quad-code">Ctrl+V</span> у Telegram, Viber, Slack).<br>Підтримка <strong>ДТЕК</strong>, <strong>YASNO</strong>, <strong>ЦЕК</strong> та всіх регіональних <strong>Обленерго України</strong>. Один портативний <span class="quad-code">.exe</span> файл без інсталяції, без сміття в системному реєстрі, автозапуск Windows та автоматичне оновлення з GitHub у 1 клік.</p>
           </div>
-          <div class="quad-footer-tag">🚀 Один портативний .exe без інсталяції · Автооновлення в 1 клік</div>
+          <div class="quad-footer-tag">🚀 Портативний .exe · 100% безкоштовно та без реклами · Автооновлення</div>
         </div>
       </div>
     </div>
@@ -1400,7 +1395,7 @@
     })
     .catch(() => {});
 
-  // КЛІК ПО ХЕШУ ДЛЯ ШВИДКОГО КОПІЮВАННЯ В БУФЕР (БЕЗ ОБВОДКИ)
+  // КЛІК ПО МЕЛКОМУ ХЕШУ ДЛЯ ШВИДКОГО КОПІЮВАННЯ В БУФЕР
   const hashBox = document.getElementById('hashContainer');
   if (hashBox) {
     hashBox.addEventListener('click', () => {
@@ -1409,7 +1404,7 @@
       navigator.clipboard.writeText(hashText).then(() => {
         hashBox.classList.add('copied');
         const label = document.getElementById('hashLabel');
-        if (label) label.textContent = '✓ Скопійовано:';
+        if (label) label.textContent = '✓ Скопійовано!';
         setTimeout(() => {
           hashBox.classList.remove('copied');
           if (label) label.textContent = 'SHA-256:';
@@ -1418,20 +1413,15 @@
     });
   }
 
-  // АВТОПРОГРАВАННЯ «ЩЕДРИК» (ТИХА ФОНОВА ГУЧНІСТЬ ~20%)
+  // АВТОПРОГРАВАННЯ «ЩЕДРИК» (ТИХА ФОНОВА ГУЧНІСТЬ ~20%) + КОЛОКОЛЬЧИК ПАУЗИ
   const audio = document.getElementById('schedrykAudio');
-  const muteBtn = document.getElementById('muteBtn');
-  const muteIcon = document.getElementById('muteIcon');
-  const muteText = document.getElementById('muteText');
+  const bellBtn = document.getElementById('muteBtn');
 
   if (audio) {
     audio.volume = 0.20; // 20% тиха приємна гучність
 
     const startAudio = () => {
-      audio.play().then(() => {
-        if (muteIcon) muteIcon.textContent = '🔔';
-        if (muteText) muteText.textContent = 'Щедрик';
-      }).catch(() => {});
+      audio.play().catch(() => {});
     };
 
     // Спроба відразу при відкритті сторінки
@@ -1450,18 +1440,16 @@
     document.addEventListener('touchstart', unlockAudio, { once: true });
     document.addEventListener('scroll', unlockAudio, { once: true });
 
-    // Кнопка керування звуком (Mute / Unmute)
-    if (muteBtn) {
-      muteBtn.addEventListener('click', (e) => {
+    // Клік по дзвіночку: тільки пауза/продовження, іконка не змінюється
+    if (bellBtn) {
+      bellBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (audio.paused) {
-          audio.play();
-          if (muteIcon) muteIcon.textContent = '🔔';
-          if (muteText) muteText.textContent = 'Щедрик';
+          audio.play().catch(() => {});
+          bellBtn.classList.remove('paused');
         } else {
           audio.pause();
-          if (muteIcon) muteIcon.textContent = '🔇';
-          if (muteText) muteText.textContent = 'Пауза';
+          bellBtn.classList.add('paused');
         }
       });
     }
