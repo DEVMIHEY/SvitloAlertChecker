@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#0d1117">
 
   <title>SvitloAlertChecker — Повітряна тривога та Графік відключень світла для ПК (Windows)</title>
-  <meta name="description" content="SvitloAlertChecker для Windows: миттєвий радар повітряних тривог по 136 районах та графік відключень світла (ДТЕК, YASNO, Обленерго). Віджет поверх усіх вікон, click-through, автооновлення розкладу.">
-  <meta name="keywords" content="повітряна тривога пк, графік відключень світла windows, SvitloAlertChecker, AlertChecker, SvitloChecker, радар тривог, ДТЕК графік, YASNO, обленерго">
+  <meta name="description" content="SvitloAlertChecker v5.5.5.7 для Windows: розумний радар тривог (136 районів, жовта/червона небезпека), графіки світла ДТЕК, YASNO, ЦЕК і Обленерго, режим Антипанік, скрін графіка в 1 клік, 4 стилі та Click-Through.">
+  <meta name="keywords" content="повітряна тривога пк, графік відключень світла windows, SvitloAlertChecker, AlertChecker, SvitloChecker, радар тривог, ДТЕК графік, YASNO, ЦЕК, обленерго, антипанік">
   <meta name="author" content="DEV MIHEY">
 
   <link rel="canonical" href="https://devmihey.github.io/SvitloAlertChecker/">
 
   <meta property="og:title" content="SvitloAlertChecker — Повітряна тривога + Графік відключень світла для ПК">
-  <meta property="og:description" content="Миттєвий радар 136 районів та графіки ДТЕК/YASNO на Cloudflare.">
+  <meta property="og:description" content="Радар тривог (136 районів), графіки ДТЕК / YASNO / Обленерго, режим Антипанік, скрін розкладу в 1 клік і 4 стилі віджета для Windows.">
   <meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTM4NDMwNC8zMjQyODg2MC5qcGc=/347x500/Xkq8k9.jpg">
   <meta property="og:url" content="https://devmihey.github.io/SvitloAlertChecker/">
   <meta property="og:type" content="website">
@@ -739,6 +739,7 @@
       grid-template-columns: 300px 1fr;
       gap: 8px;
       margin-bottom: 8px;
+      align-items: stretch;
     }
 
     /* SLIDER */
@@ -746,7 +747,8 @@
       background: #161b22;
       border: 1px solid #30363d;
       border-radius: 12px;
-      height: 310px;
+      min-height: 310px;
+      height: 100%;
       display: flex;
       flex-direction: column;
       position: relative;
@@ -759,11 +761,11 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      padding: 4px 14px;
+      padding: 6px 14px;
       background: radial-gradient(circle at 50% 50%,rgba(88,166,255,.05),transparent 75%);
     }
     .slider-stage img {
-      max-height: 240px;
+      max-height: 248px;
       width: auto;
       max-width: 100%;
       object-fit: contain;
@@ -842,18 +844,17 @@
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
       gap: 8px;
-      height: 310px;
+      min-height: 310px;
     }
     .quad-card {
       background: #161b22;
       border: 1px solid #30363d;
       border-radius: 10px;
-      padding: 8px 11px;
+      padding: 9px 11px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: all .2s;
-      overflow: hidden;
     }
     .quad-card:hover {
       border-color: #58a6ff;
@@ -864,7 +865,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 3px;
+      gap: 6px;
+      margin-bottom: 4px;
     }
     .quad-title-group {
       display: flex;
@@ -880,7 +882,7 @@
     .quad-pill {
       font-size: 9px;
       font-weight: 600;
-      padding: 1px 5px;
+      padding: 1px 6px;
       border-radius: 6px;
       background: rgba(56,139,253,.1);
       color: #58a6ff;
@@ -890,9 +892,9 @@
     }
     .quad-desc {
       margin: 0;
-      font-size: 10.3px;
+      font-size: 10.4px;
       color: #8b949e;
-      line-height: 1.33;
+      line-height: 1.36;
     }
     .quad-desc strong { color: #e6edf3; }
     .quad-footer-tag {
@@ -903,7 +905,90 @@
       font-size: 9.6px;
       color: #c9d1d9;
       line-height: 1.25;
-      margin-top: 3px;
+      margin-top: 6px;
+    }
+
+    /* DETAILED GUIDE BENTO */
+    .details-section {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .detail-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all .2s;
+    }
+    .detail-card:hover {
+      border-color: #58a6ff;
+      background: #19202c;
+    }
+    .detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px solid #21262d;
+      padding-bottom: 6px;
+      margin-bottom: 7px;
+    }
+    .detail-header h4 {
+      margin: 0;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .detail-badge {
+      font-size: 9px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(234,179,8,.1);
+      color: #ffd859;
+      border: 1px solid rgba(234,179,8,.28);
+      white-space: nowrap;
+    }
+    .detail-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 10.4px;
+      color: #8b949e;
+      line-height: 1.42;
+    }
+    .detail-list li {
+      margin-bottom: 4px;
+    }
+    .detail-list li:last-child {
+      margin-bottom: 0;
+    }
+    .detail-list strong {
+      color: #e6edf3;
+    }
+    .detail-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      background: rgba(56,139,253,.1);
+      color: #79c0ff;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .detail-note {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed #21262d;
+      font-size: 9.7px;
+      color: #c9d1d9;
+      line-height: 1.32;
     }
 
     /* FOOTER */
@@ -931,14 +1016,15 @@
     /* RESPONSIVE */
     @media (max-width: 860px) {
       .main-bento-layout { grid-template-columns: 1fr; }
-      .slider-card { height: 310px; }
-      .features-quad { height: auto; }
-      .quad-card { min-height: 145px; }
+      .slider-card { min-height: 290px; height: auto; }
+      .features-quad { min-height: auto; }
+      .quad-card { min-height: 140px; }
+      .details-section { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 720px) {
       .widgets-preview { grid-template-columns: 1fr; }
-      .features-quad { grid-template-columns: 1fr; }
+      .features-quad { grid-template-columns: 1fr; grid-template-rows: auto; }
       .brand-capsule { flex-wrap: wrap; justify-content: center; border-radius: 28px; padding: 10px 14px; }
       .btn-group { flex-direction: column; width: 100%; }
       .btn,
@@ -999,7 +1085,7 @@
           </div>
         </div>
 
-        <!-- ОНОВЛЕНИЙ БЛОК MONOBANK -->
+        <!-- БЛОК MONOBANK -->
         <a href="https://send.monobank.ua/jar/92mWEAz49W" target="_blank" rel="noopener" class="mono-qr-box" title="Посилання на банку Monobank">
           <div class="cat-ears-wrap"><div class="cat-ear"></div><div class="cat-ear"></div></div>
           <img src="qr.png" onerror="this.onerror=null; this.src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fsend.monobank.ua%2Fjar%2F92mWEAz49W';" alt="QR Monobank" class="mono-qr-display">
@@ -1015,8 +1101,8 @@
     </div>
 
     <div class="seo-hidden-text">
-      Україна: Усі області та райони, червоні й жовті тривоги.
-      ДТЕК, YASNO, Обленерго графіки відключення світла для ПК.
+      Україна: усі області та 136 районів, жовта й червона тривоги, режим Антипанік.
+      ДТЕК, YASNO, ЦЕК, Обленерго — графіки відключень світла та скрін розкладу для Windows.
     </div>
 
     <!-- BUTTONS -->
@@ -1075,7 +1161,7 @@
       <!-- 5. GITHUB DOWNLOAD -->
       <a href="https://github.com/DEVMIHEY/SvitloAlertChecker/releases/latest" target="_blank" rel="noopener" class="btn btn-gh-version" title="Завантажити останній реліз із GitHub">
         <span class="btn-gh-dot"></span>
-        <span>Завантажити <strong id="appVersion">v5.3.2.1</strong></span>
+        <span>Завантажити <strong id="appVersion">v5.5.5.7</strong></span>
       </a>
 
       <!-- 6. DISCLAIMER -->
@@ -1204,7 +1290,7 @@
         <button class="nav-arrow next" onclick="moveSlide(1)" aria-label="Наступне вікно">›</button>
       </div>
       <div class="slider-footer">
-        <div class="slider-caption" id="slideCaption">⚙ Керування: налаштуйте все під себе</div>
+        <div class="slider-caption" id="slideCaption">⚙ Керування: стилі, звук, Антипанік та масштаб</div>
         <div class="slider-dots">
           <span class="dot active" onclick="goToSlide(0)"></span>
           <span class="dot" onclick="goToSlide(1)"></span>
@@ -1218,42 +1304,93 @@
         <div>
           <div class="quad-top">
             <div class="quad-title-group"><span>⚡</span><h3>Графіки без збоїв</h3></div>
-            <span class="quad-pill">Cloudflare</span>
+            <span class="quad-pill">ДТЕК · YASNO · Обленерго</span>
           </div>
-          <p class="quad-desc"><strong>Власна хмарна база.</strong> Не навантажує сервери та показує розклад, навіть коли сайти ДТЕК чи YASNO не відповідають. Капсула показує 6 год або всю добу (24 год) по кліку ЛКМ чи в треї. Графік на завтра підтягується автоматично.</p>
+          <p class="quad-desc"><strong>Прямі API та резервні дзеркала.</strong> Працює по всій Україні (ДТЕК, YASNO, ЦЕК, обласні Обленерго) із <strong>ручним вибором джерела</strong>. Капсула показує 6 або 24 год по кліку ЛКМ чи з трею, 5-хв прогрес та індикатор <strong>«Завтра ⚡»</strong>.</p>
         </div>
-        <div class="quad-footer-tag">⏱️ 6 / 24 год по кліку ЛКМ · Графік на завтра авто</div>
+        <div class="quad-footer-tag">📸 Скрін графіка в 1 клік (Ctrl+V) · Вибір джерела авто / вручну</div>
       </div>
+
       <div class="quad-card">
         <div>
           <div class="quad-top">
-            <div class="quad-title-group"><span>🚨</span><h3>Радар тривог</h3></div>
+            <div class="quad-title-group"><span>🚨</span><h3>Розумний радар тривог</h3></div>
             <span class="quad-pill">136 районів</span>
           </div>
-          <p class="quad-desc"><strong>Усі області та райони.</strong> Миттєве сповіщення про червоні та жовті загрози напряму з радарів — швидше за ботів і без затримок у чергах повідомлень. Обирайте всю Україну, окремі області або лише ваш район без спаму.</p>
+          <p class="quad-desc"><strong>Район або вся область — без дублів.</strong> Точні сповіщення про <strong>жовту</strong> підвищену небезпеку, <strong>червону</strong> загрозу та відбій, як в офіційному застосунку. Додавайте кілька регіонів кнопкою <strong>«+»</strong> для контролю близьких.</p>
         </div>
-        <div class="quad-footer-tag">⚡ Прямий моніторинг без затримок у Telegram</div>
+        <div class="quad-footer-tag">🎯 Жовта → Червона → Відбій · Без хибних тривог сусідніх районів</div>
       </div>
+
       <div class="quad-card">
         <div>
           <div class="quad-top">
-            <div class="quad-title-group"><span>🎮</span><h3>Не заважає за ПК</h3></div>
-            <span class="quad-pill">Click-Through</span>
+            <div class="quad-title-group"><span>🛡️</span><h3>Антипанік & Click-Through</h3></div>
+            <span class="quad-pill">Для ігор і роботи</span>
           </div>
-          <p class="quad-desc"><strong>Тільки важливе.</strong> Закріпіть у будь-якому кутку або на 2-му моніторі. Режим «крізь кліки» дозволяє курсору вільно проходити крізь вікно у шутерах, фільмах, Photoshop чи Python-кодингу без зриву прицілу або втрати фокусу.</p>
+          <p class="quad-desc"><strong>Нуль візуального шуму.</strong> У режимі «Антипанік» у треї <strong>2 окремі іконки</strong> (тривога + світло), червона тривога з'являється на <strong>5 сек</strong>, а графік — на <strong>3 сек</strong> за 30 та 5 хв до зміни. Наскрізний клік не збиває приціл в іграх.</p>
         </div>
-        <div class="quad-footer-tag">🎯 Наскрізний клік для шутерів, коду та фільмів</div>
+        <div class="quad-footer-tag">🔕 Поверх усіх вікон · Курсор проходить крізь віджет</div>
       </div>
+
       <div class="quad-card">
         <div>
           <div class="quad-top">
-            <div class="quad-title-group"><span>🔔</span><h3>Розумна індикація</h3></div>
-            <span class="quad-pill">Calm Mode</span>
+            <div class="quad-title-group"><span>🎨</span><h3>Стилі, звуки й автооновлення</h3></div>
+            <span class="quad-pill">4 стилі · 85–175%</span>
           </div>
-          <p class="quad-desc"><strong>Спалахи та звук.</strong> За 30 хв до вимкнення капсула блимає, екран робить спалах Flash Screen і лунає сигнал (тривоги — аналогічно). Екстрені зміни чи графік на завтра зустрічає спалах, а нові релізи — блакитна плашка. У спокої капсула прозора.</p>
+          <p class="quad-desc"><strong>Повна кастомізація.</strong> Стилі <strong>Графіт</strong>, <strong>Кромка (OLED)</strong>, <strong>Стрічка</strong>, <strong>Лінія</strong>, режим «Стовпчик / Рядок», масштаб та прозорість. Flash Screen по краях, мелодія <strong>«Щедрик»</strong>, власні <strong>.wav</strong> та оновлення з GitHub в 1 клік.</p>
         </div>
-        <div class="quad-footer-tag">💡 Flash Screen на зміни та релізи · Спокійний Calm Mode</div>
+        <div class="quad-footer-tag">✨ 15-сек безкоштовне прев'ю преміум-фішок · Власні .wav у папці</div>
       </div>
+    </div>
+  </section>
+
+  <!-- DETAILED INFO BENTO -->
+  <section class="details-section" aria-label="Загальна інформація та деталі можливостей">
+    <div class="detail-card">
+      <div>
+        <div class="detail-header">
+          <h4><span>🔊</span> Логіка тривог і звуки</h4>
+          <span class="detail-badge">Власні .wav</span>
+        </div>
+        <ul class="detail-list">
+          <li><strong>Без зайвих повторів:</strong> якщо обрано район — спрацьовує лише ваш район або тривога по всій області.</li>
+          <li><strong>Рівні небезпеки:</strong> звук лунає при появі <strong>Жовтої</strong> або <strong>Червоної</strong> тривоги, при переході <strong>Жовта → Червона</strong> та на <strong>Відбій</strong> (перехід Червона → Жовта — тихий).</li>
+          <li><strong>Мелодії та папка:</strong> системний Beep, <strong>Щедрик</strong> або власні файли через кнопку 📁: <span class="detail-code">alert_red</span>, <span class="detail-code">alert_yellow</span>, <span class="detail-code">alert_clear</span>, <span class="detail-code">light_soon</span>, <span class="detail-code">light_off</span>, <span class="detail-code">light_on</span>.</li>
+        </ul>
+      </div>
+      <div class="detail-note">💡 Світловий спалах (Flash Screen) підсвічує краї екрана кольором події.</div>
+    </div>
+
+    <div class="detail-card">
+      <div>
+        <div class="detail-header">
+          <h4><span>🎛️</span> Центр керування й оформлення</h4>
+          <span class="detail-badge">15 сек тест</span>
+        </div>
+        <ul class="detail-list">
+          <li><strong>4 форми шкали:</strong> класичний матовий <strong>Графіт</strong>, контрастна <strong>Кромка</strong>, об'ємна <strong>Стрічка</strong> та тонка <strong>Лінія</strong>.</li>
+          <li><strong>Гнучкий розмір:</strong> перемикання <strong>Стовпчик / Рядок</strong>, плавний масштаб <strong>85%–175%</strong> і прозорість у спокої <strong>10%–90%</strong>.</li>
+          <li><strong>Вільна позиція:</strong> перетягуйте віджет у будь-який куток або на другий монітор (працює поверх повноекранних ігор).</li>
+        </ul>
+      </div>
+      <div class="detail-note">❤️ Усі спонсорські фішки можна тестувати 15 сек безкоштовно або відкрити промокодом.</div>
+    </div>
+
+    <div class="detail-card">
+      <div>
+        <div class="detail-header">
+          <h4><span>🔌</span> Оператори, скрін і старт</h4>
+          <span class="detail-badge">Portable .exe</span>
+        </div>
+        <ul class="detail-list">
+          <li><strong>Оператори:</strong> <strong>YASNO</strong> (Київ, Дніпро), <strong>ДТЕК / ЦЕК</strong> та <strong>Обленерго</strong> (Київська, Одеська, Львівська, Харківська, Полтавська, Вінницька, Миколаївська, Запорізька та ін. регіони).</li>
+          <li><strong>Скрін у 1 клік:</strong> золота кнопка камери 📸 миттєво копіює картку вашого розкладу й тривог у буфер для вставки в Telegram / Viber.</li>
+          <li><strong>Зручність ПК:</strong> один портативний файл без інсталяції, автозапуск Windows та автоматична перевірка оновлень із GitHub.</li>
+        </ul>
+      </div>
+      <div class="detail-note">⚡ Кожні 30 хв поділено на 5-хвилинний індикатор, щоб точно знати час до зміни.</div>
     </div>
   </section>
 
@@ -1280,14 +1417,14 @@
       }
     })
     .catch(() => {
-      // Резервна версія: v5.3.2.1
+      // Резервна версія: v5.5.5.7
     });
 
   // 2. SLIDER
   const slidesData = [
-    { src: "https://img.itch.zone/aW1hZ2UvNTM4NDMwNC8zMjQ4MjkyOC5qcGc=/347x500/nBnKUr.jpg", caption: "⚙ Керування: налаштуйте все під себе" },
-    { src: "https://img.itch.zone/aW1hZ2UvNTM4NDMwNC8zMjQ4MjkyNi5qcGc=/347x500/WN3Dg1.jpg", caption: "📍 Вибір району, всієї обл. одразу або кількох" },
-    { src: "https://img.itch.zone/aW1hZ2UvNTM4NDMwNC8zMjQ4MjkyNy5qcGc=/347x500/gxlhJ0.jpg", caption: "⚡ Графік відключень світла: обл. та черга" }
+    { src: "https://img.itch.zone/aW1hZ2UvNTM4NDMwNC8zMjQ4MjkyOC5qcGc=/347x500/nBnKUr.jpg", caption: "⚙ Керування: стилі, звук, Антипанік та масштаб" },
+    { src: "https://img.itch.zone/aW1hZ2UvNTM4NDMwNC8zMjQ4MjkyNi5qcGc=/347x500/WN3Dg1.jpg", caption: "📍 Район або вся область + додаткові локації" },
+    { src: "https://img.itch.zone/aW1hZ2UvNTM4NDMwNC8zMjQ4MjkyNy5qcGc=/347x500/gxlhJ0.jpg", caption: "⚡ Графік світла: черга, джерело та скрін в 1 клік" }
   ];
 
   let currentSlide = 0;
