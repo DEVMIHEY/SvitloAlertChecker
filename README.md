@@ -28,9 +28,6 @@
   <img src="screenshots/preview1.png" width="49%" alt="SvitloAlertChecker — панель світла та тривоги" />
   <img src="screenshots/preview2.png" width="49%" alt="SvitloAlertChecker — відбій, стилі та шкала" />
 </p>
-<p align="center">
-  <img src="screenshots/settings.png" width="320" alt="Центр керування SvitloAlertChecker" />
-</p>
 
 ---
 
