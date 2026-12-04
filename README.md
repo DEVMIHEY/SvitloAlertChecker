@@ -25,7 +25,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/Платформа-Windows%2010%20%2F%2011-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows">
-  <img src="https://img.shields.io/badge/Ліцензія-MIT-brightgreen?style=flat-square" alt="MIT License">
+  <img src="https://img.shields.io/badge/Ліцензія-Freeware-brightgreen?style=flat-square" alt="Freeware">
   <img src="https://img.shields.io/badge/Статус-Безкоштовно-blueviolet?style=flat-square" alt="Free">
   <img src="https://img.shields.io/badge/Без_реклами-100%25-success?style=flat-square" alt="No Ads">
 </p>
