@@ -100,7 +100,8 @@
       margin-bottom: 4px;
     }
     .brand-capsule {
-      display: inline-flex;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
       align-items: center;
       gap: 12px;
       background: radial-gradient(circle at center, rgba(255,193,7,.08), rgba(0,0,0,.45) 80%);
@@ -122,8 +123,11 @@
     .brand-center-block {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       gap: 1px;
+      min-width: 0;
     }
     .main-title {
       margin: 0;
@@ -155,7 +159,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-left: 2px;
+      justify-self: center;
+      margin-left: 0;
       text-decoration: none;
       transition: transform .2s ease;
       cursor: pointer;
@@ -688,12 +693,19 @@
       flex-wrap: wrap;
       justify-content: center;
     }
-    .author-link {
-      color: #79c0ff;
+    .author-link,
+    .footer-country {
+      color: #e5b94f;
+      font-weight: 800;
       text-decoration: none;
-      font-weight: 600;
+      letter-spacing: .25px;
     }
     .author-link:hover { text-decoration: underline; }
+    .footer-heart {
+      color: #f85149;
+      font-size: 12px;
+      vertical-align: -1px;
+    }
 
     /* RESPONSIVE */
     @media (max-width: 1100px) {
@@ -837,7 +849,7 @@
       filter: none;
     }
 
-    /* CENTRAL WIDE BUTTON & MINI HASH IN SINGLE ROW */
+    /* CENTRAL WIDE DOWNLOAD BUTTON */
     .download-cell {
       display: inline-flex;
       flex-direction: column;
@@ -873,44 +885,6 @@
       flex-shrink: 0;
     }
 
-    .hash-row-mini {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      user-select: none;
-      font-size: 9px;
-      color: #6e7681;
-      padding: 0 2px;
-      max-width: 240px;
-      transition: color 0.2s ease;
-    }
-    .hash-mini-label {
-      font-weight: 700;
-      text-transform: uppercase;
-      font-size: 8.5px;
-      letter-spacing: 0.4px;
-    }
-    .hash-mini-code {
-      font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-      color: #7ee787;
-      font-size: 8.5px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 185px;
-      display: inline-block;
-      transition: color 0.2s ease;
-    }
-    .hash-row-mini:hover .hash-mini-code {
-      color: #58a6ff;
-      text-decoration: underline;
-    }
-    .hash-row-mini.copied .hash-mini-label,
-    .hash-row-mini.copied .hash-mini-code {
-      color: #3fb950;
-    }
 
     /* EXPANDED SIDE CARDS TO FLUSH MATCH CENTER HEIGHT */
     .side-col {
@@ -1094,7 +1068,7 @@
       ДТЕК, YASNO, ЦЕК, Обленерго — графіки відключень світла, 4 стилі оформлення та скрін розкладу для Windows.
     </div>
 
-    <!-- BUTTONS: ВСІ В ОДИН РЯД, ЗАВАНТАЖИТИ ПО ЦЕНТРУ САМА ШИРОКА + МЕЛКИЙ ХЕШ -->
+    <!-- BUTTONS: ЗАВАНТАЖЕННЯ ПО ЦЕНТРУ -->
     <div class="btn-group">
       <!-- 1. SMARTSCREEN -->
       <details class="smartscreen-inline">
@@ -1131,7 +1105,7 @@
         ⬇ ТОП · Itch.io
       </a>
 
-      <!-- 3. ЦЕНТРАЛЬНА САМА ШИРОКА КНОПКА ЗАВАНТАЖИТИ + МЕЛКИЙ ХЕШ НА ШИРИНУ КНОПКИ -->
+      <!-- 3. ЦЕНТРАЛЬНА КНОПКА ЗАВАНТАЖЕННЯ -->
       <div class="download-cell">
         <a href="https://github.com/DEVMIHEY/SvitloAlertChecker/releases/latest" target="_blank" rel="noopener" class="btn btn-main-wide" title="Завантажити SvitloAlertChecker.exe">
           <svg class="dl-icon" viewBox="0 0 20 20" fill="currentColor">
@@ -1139,10 +1113,6 @@
           </svg>
           <span>Завантажити <strong id="appVersion">v5.5.5.7</strong></span>
         </a>
-        <div class="hash-row-mini" id="hashContainer" title="SHA-256 (клікніть для копіювання)">
-          <span class="hash-mini-label" id="hashLabel">SHA-256:</span>
-          <code class="hash-mini-code" id="fileHash">6b60aef31ad407bde5dfaea1ec654b0c44cc58fa6bd3334e55eded733e317c3a</code>
-        </div>
       </div>
 
       <!-- 4. GITHUB REPO -->
@@ -1368,7 +1338,7 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-inner">
-      <span>Зроблено з 💛💙 в Україні · Автор: <a class="author-link" href="https://devmihey.itch.io/svitloalertchecker" target="_blank" rel="noopener">DEV MIHEY</a></span>
+      <span>Designed &amp; Developed by <a class="author-link" href="https://devmihey.itch.io/svitloalertchecker" target="_blank" rel="noopener">DEVMIHEY</a> · Made with <span class="footer-heart" aria-label="love">❤️</span> in <strong class="footer-country">Ukraine</strong></span>
     </div>
   </footer>
 
@@ -1386,32 +1356,9 @@
         const el = document.getElementById('appVersion');
         if (el) el.textContent = data.tag_name;
       }
-      if (data && data.assets && data.assets[0] && data.assets[0].digest) {
-        const digest = data.assets[0].digest;
-        const cleanHash = digest.startsWith('sha256:') ? digest.replace('sha256:', '') : digest;
-        const hashEl = document.getElementById('fileHash');
-        if (hashEl && cleanHash) hashEl.textContent = cleanHash;
-      }
     })
     .catch(() => {});
 
-  // КЛІК ПО МЕЛКОМУ ХЕШУ ДЛЯ ШВИДКОГО КОПІЮВАННЯ В БУФЕР
-  const hashBox = document.getElementById('hashContainer');
-  if (hashBox) {
-    hashBox.addEventListener('click', () => {
-      const hashText = document.getElementById('fileHash')?.textContent?.trim() || '';
-      if (!hashText) return;
-      navigator.clipboard.writeText(hashText).then(() => {
-        hashBox.classList.add('copied');
-        const label = document.getElementById('hashLabel');
-        if (label) label.textContent = '✓ Скопійовано!';
-        setTimeout(() => {
-          hashBox.classList.remove('copied');
-          if (label) label.textContent = 'SHA-256:';
-        }, 2000);
-      });
-    });
-  }
 
   // АВТОПРОГРАВАННЯ «ЩЕДРИК» (ТИХА ФОНОВА ГУЧНІСТЬ ~20%) + КОЛОКОЛЬЧИК ПАУЗИ
   const audio = document.getElementById('schedrykAudio');
