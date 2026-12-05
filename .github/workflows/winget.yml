@@ -1,0 +1,15 @@
+name: Publish to Winget
+on:
+  release:
+    types: [released]
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - name: Update Winget package
+        uses: vedantmgoyal9/winget-releaser@main
+        with:
+          identifier: DEVMIHEY.SvitloAlertChecker
+          installers-regex: '\.exe$'
+          token: ${{ secrets.WINGET_TOKEN }}
