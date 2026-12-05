@@ -24,15 +24,14 @@
 </p>
 
 <p>
-  <img src="https://shields.io" alt="Windows">
-  <img src="https://shields.io" alt="Freeware">
-  <img src="https://shields.io" alt="Free">
-  <img src="https://shields.io" alt="No Ads">
-  <a href="https://github.com/DEVMIHEY/SvitloAlertChecker/releases">
-    <img src="https://shields.io" alt="Downloads">
-  </a>
-</p>
+  <img src="https://img.shields.io/badge/Платформа-Windows%2010%20%2F%2011-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows">
+  <img src="https://img.shields.io/badge/Ліцензія-Freeware-brightgreen?style=flat-square" alt="Freeware">
+  <img src="https://img.shields.io/badge/Статус-Безкоштовно-blueviolet?style=flat-square" alt="Free">
+  <img src="https://img.shields.io/badge/Без_реклами-100%25-success?style=flat-square" alt="No Ads">
+  <img src="https://img.shields.io/github/downloads/DEVMIHEY/SvitloAlertChecker/total?style=flat-square&label=Downloads&color=2ea44f" alt="Downloads">
 
+
+</p>
 
 ---
 
