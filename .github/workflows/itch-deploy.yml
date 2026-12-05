@@ -1,0 +1,24 @@
+name: Auto-deploy EXE to itch.io
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download SvitloAlertChecker.exe from Release
+        uses: robinraju/release-downloader@v1.10
+        with:
+          latest: true
+          fileName: "SvitloAlertChecker.exe"
+
+      - name: Push to itch.io via butler
+        uses: josephbmanley/butler-publish-itchio-action@master
+        env:
+          BUTLER_CREDENTIALS: ${{ secrets.BUTLER_API_KEY }}
+          CHANNEL: windows
+          ITCH_GAME: svitloalertchecker
+          ITCH_USER: devmihey
+          PACKAGE: ./SvitloAlertChecker.exe
