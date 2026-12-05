@@ -783,6 +783,31 @@
       border-radius: 10px;
     }
 
+    /* GITHUB DOWNLOADS BADGE */
+    .gh-downloads-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+      padding: 1px 10px;
+      background: rgba(13,17,23,.75);
+      border: 1px solid #30363d;
+      border-radius: 20px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #8b949e;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .gh-downloads-badge:hover {
+      border-color: #3fb950;
+      color: #c9d1d9;
+      box-shadow: 0 0 10px rgba(63,185,80,.25);
+    }
+    .gh-downloads-badge svg { width: 11px; height: 11px; fill: #3fb950; flex-shrink: 0; }
+    .gh-downloads-badge strong { color: #3fb950; font-weight: 800; font-variant-numeric: tabular-nums; }
+
     /* FOOTER */
     .footer {
       text-align: center;
@@ -1218,6 +1243,12 @@
             </svg>
             <span>Завантажити <strong id="appVersion">v5.5.5.7</strong></span>
           </a>
+
+          <a href="https://github.com/DEVMIHEY/SvitloAlertChecker/releases" target="_blank" rel="noopener"
+             class="gh-downloads-badge" id="gh-downloads-badge" title="Кількість завантажень з GitHub Releases">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7.47 10.78a.75.75 0 0 0 1.06 0l3.75-3.75a.75.75 0 0 0-1.06-1.06L8.75 8.44V1.75a.75.75 0 0 0-1.5 0v6.69L4.78 5.97a.75.75 0 0 0-1.06 1.06l3.75 3.75ZM3.75 13a.75.75 0 0 0 0 1.5h8.5a.75.75 0 0 0 0-1.5h-8.5Z"/></svg>
+            <span><strong id="gh-downloads-count">450+</strong> завантажень на GitHub</span>
+          </a>
         </div>
 
         <!-- MICROSOFT STORE: ДОСТУПНО -->
@@ -1419,19 +1450,49 @@
   </div>
 
   <script>
-    // АВТОМАТИЧНЕ ОТРИМАННЯ ОСТАННЬОЇ ВЕРСІЇ З GITHUB RELEASES
-    fetch('https://api.github.com/repos/DEVMIHEY/SvitloAlertChecker/releases/latest')
-      .then(res => {
-        if (!res.ok) throw new Error('GitHub API unavailable');
-        return res.json();
-      })
-      .then(data => {
-        if (data && data.tag_name) {
-          const el = document.getElementById('appVersion');
-          if (el) el.textContent = data.tag_name;
-        }
-      })
-      .catch(() => {});
+    // ВЕРСІЯ + ЛІЧИЛЬНИК ЗАВАНТАЖЕНЬ З GITHUB RELEASES
+    (function () {
+      const OWNER = 'DEVMIHEY', REPO = 'SvitloAlertChecker';
+      const CACHE_KEY = 'gh_stats_v1', TTL = 60 * 60 * 1000;
+      const verEl = document.getElementById('appVersion');
+      const cntEl = document.getElementById('gh-downloads-count');
+
+      function animateCount(el, to) {
+        const from = parseInt(el.textContent, 10) || 0;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || to <= from) { el.textContent = to.toLocaleString('uk-UA'); return; }
+        const start = performance.now(), dur = 900;
+        (function tick(now) {
+          const p = Math.min((now - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(from + (to - from) * eased).toLocaleString('uk-UA');
+          if (p < 1) requestAnimationFrame(tick);
+        })(start);
+      }
+
+      function apply(s) {
+        if (s.tag && verEl) verEl.textContent = s.tag;
+        if (s.total > 0 && cntEl) animateCount(cntEl, s.total);
+      }
+
+      try {
+        const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        if (c && Date.now() - c.t < TTL) { apply(c); return; }
+      } catch (e) {}
+
+      fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`)
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(releases => {
+          if (!Array.isArray(releases)) return;
+          let total = 0;
+          releases.forEach(rel => (rel.assets || []).forEach(a => total += a.download_count || 0));
+          const latest = releases.find(r => !r.draft && !r.prerelease);
+          const s = { total, tag: latest ? latest.tag_name : null, t: Date.now() };
+          apply(s);
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify(s)); } catch (e) {}
+        })
+        .catch(() => {});
+    })();
 
     // АВТОПРОГРАВАННЯ «ЩЕДРИК» + КНОПКА ПАУЗИ
     const audio = document.getElementById('schedrykAudio');
