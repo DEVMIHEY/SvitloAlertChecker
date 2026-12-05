@@ -21,18 +21,10 @@
   <a href="https://github.com/DEVMIHEY/SvitloAlertChecker/releases/latest">
     <img src="https://img.shields.io/github/v/release/DEVMIHEY/SvitloAlertChecker?style=for-the-badge&label=LATEST%20RELEASE&color=238636" alt="Latest Release">
   </a>
+  <a href="https://github.com/DEVMIHEY/SvitloAlertChecker/releases">
+    <img src="https://shields.io" alt="GitHub Downloads">
+  </a>
 </p>
-
-<p>
-  <img src="https://img.shields.io/badge/Платформа-Windows%2010%20%2F%2011-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows">
-  <img src="https://img.shields.io/badge/Ліцензія-Freeware-brightgreen?style=flat-square" alt="Freeware">
-  <img src="https://img.shields.io/badge/Статус-Безкоштовно-blueviolet?style=flat-square" alt="Free">
-  <img src="https://img.shields.io/badge/Без_реклами-100%25-success?style=flat-square" alt="No Ads">
-</p>
-
-</div>
-
----
 
 <p align="center">
   <img src="screenshots/preview1.png" width="49%" alt="SvitloAlertChecker — панель світла та тривоги">
