@@ -98,7 +98,7 @@
 
 ---
 
-## 🔗 Посилання та підтримка
+## 🔗 Посилання
 
 <p align="center">
   <a href="https://devmihey.github.io/SvitloAlertChecker/">
@@ -115,9 +115,6 @@
   </a>
 </p>
 
-<p align="center">
-  💛💙 <b>Підтримати розробника:</b>
-  <a href="https://send.monobank.ua/jar/92mWEAz49W">Monobank — MIHEY Dev Support</a>
 </p>
 
 ---
