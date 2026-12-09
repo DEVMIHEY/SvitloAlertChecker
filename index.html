@@ -56,7 +56,7 @@
         "screenshot": [
           "https://devmihey.github.io/SvitloAlertChecker/screenshots/preview1.png",
           "https://devmihey.github.io/SvitloAlertChecker/screenshots/preview2.gif",
-          "https://devmihey.github.io/SvitloAlertChecker/screenshots/settings.png"
+          "https://devmihey.github.io/SvitloAlertChecker/screenshots/settings2.png"
         ],
         "sameAs": [
           "https://github.com/DEVMIHEY/SvitloAlertChecker",
@@ -92,8 +92,12 @@
       background-color: rgba(255, 255, 255, 0.16);
     }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+    }
+
+    body {
       font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: #272727;
       color: #fafafa;
@@ -103,9 +107,14 @@
     }
 
     .container {
-      max-width: 1460px;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100dvh;
       margin: 0 auto;
-      padding: 8px 16px 6px;
+      padding: 8px 14px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     /* HERO / ШАПКА (У СТИЛІ GETSHAREX.COM) */
@@ -118,7 +127,7 @@
       border-top: 1px solid #303030;
       border-radius: 7px;
       padding: 8px 16px 8px;
-      margin-bottom: 8px;
+      flex-shrink: 0;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
     }
 
@@ -150,19 +159,19 @@
 
     .brand-capsule {
       display: grid;
-      grid-template-columns: 42px minmax(0, 1fr) 42px;
+      grid-template-columns: 40px minmax(0, 1fr) 40px;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       background: radial-gradient(circle at center, rgba(255, 193, 7, 0.08), rgba(28, 28, 28, 0.72) 80%);
       border: 1.5px solid #ffc107;
       border-radius: 40px;
-      padding: 4px 15px 4px 11px;
+      padding: 4px 14px 4px 10px;
       box-shadow: 0 0 14px rgba(255, 193, 7, 0.16), inset 0 0 10px rgba(255, 193, 7, 0.05);
     }
 
     .app-icon-large {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       border: 1.5px solid #ffc107;
       box-shadow: 0 0 10px rgba(255, 193, 7, 0.28);
@@ -173,43 +182,21 @@
 
     .brand-center-block {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 1px;
       min-width: 0;
     }
 
     .main-title {
       margin: 0;
       font-family: "Fira Sans Extra Condensed", "Open Sans", sans-serif;
-      font-size: 27px;
+      font-size: 28px;
       font-weight: 600;
-      line-height: 1.04;
+      line-height: 1;
       letter-spacing: 0.4px;
       color: #fafafa;
     }
-
-    .brand-slogan {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 400;
-      color: #e7e9ea;
-    }
-
-    .svg-flag-icon {
-      width: 14px;
-      height: 9px;
-      border-radius: 1.5px;
-      box-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
-      flex-shrink: 0;
-    }
-
-    .heart-blue { color: #58a6ff; font-size: 10px; }
-    .heart-yellow { color: #f2cc60; font-size: 10px; }
 
     .mono-qr-box {
       display: flex;
@@ -226,7 +213,7 @@
     .cat-ears-wrap {
       display: flex;
       justify-content: space-between;
-      width: 24px;
+      width: 22px;
       margin-bottom: -1px;
       z-index: 2;
     }
@@ -236,12 +223,12 @@
       height: 0;
       border-left: 4px solid transparent;
       border-right: 4px solid transparent;
-      border-bottom: 6px solid #e7e9ea;
+      border-bottom: 5px solid #e7e9ea;
     }
 
     .mono-qr-display {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 5px;
       border: 1px solid #ffc107;
       background: #ffffff;
@@ -647,13 +634,21 @@
       font-weight: 400;
     }
 
-    /* ВІКНА ТА СКРІНШОТИ — КОМПАКТНО БЕЗ СКРОЛУ */
+    /* MAIN НА ВСЮ ШИРИНУ І ВИСОТУ СТОРІНКИ БЕЗ СКРОЛУ */
+    main {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+
     .showcase-grid {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
       display: grid;
-      grid-template-columns: 1fr 370px 1fr;
+      grid-template-columns: 1fr clamp(300px, calc((100dvh - 196px) * 0.727), 540px) 1fr;
       gap: 10px;
       align-items: stretch;
-      margin-bottom: 8px;
     }
 
     .preview-card {
@@ -662,6 +657,7 @@
       border-top: 1px solid #333333;
       border-radius: 7px;
       padding: 5px;
+      flex-shrink: 0;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
     }
 
@@ -669,7 +665,7 @@
       width: 100%;
       height: auto;
       aspect-ratio: 1260 / 528;
-      max-height: 170px;
+      max-height: clamp(140px, 27.5dvh, 265px);
       object-fit: cover;
       object-position: center bottom;
       border-radius: 5px;
@@ -681,6 +677,7 @@
       flex-direction: column;
       align-items: center;
       min-width: 0;
+      height: 100%;
     }
 
     .settings-card {
@@ -690,11 +687,10 @@
       border: 1px solid #1f1f1f;
       border-top: 1px solid #3b3b3b;
       border-radius: 7px;
-      padding: 6px;
+      padding: 5px;
       box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
     }
 
     .settings-stage {
@@ -711,35 +707,9 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       object-position: center;
       display: block;
-    }
-
-    .settings-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 5px 1px;
-    }
-
-    .settings-caption {
-      font-family: "Fira Sans Extra Condensed", "Open Sans", sans-serif;
-      font-size: 14.5px;
-      font-weight: 500;
-      letter-spacing: 0.3px;
-      color: #e7e9ea;
-    }
-
-    .settings-pill {
-      font-size: 10.5px;
-      font-weight: 400;
-      background-color: transparent;
-      border: 1px solid #3fb950;
-      color: #3fb950;
-      padding: 1px 7px;
-      border-radius: 4px;
-      font-variant-numeric: tabular-nums;
     }
 
     .side-col {
@@ -748,15 +718,16 @@
       gap: 8px;
       min-width: 0;
       height: 100%;
+      min-height: 0;
     }
 
     .side-cards {
       flex: 1;
+      min-height: 0;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: auto 1fr;
+      grid-template-rows: 1fr 1fr;
       gap: 8px;
-      height: 100%;
     }
 
     .quad-card {
@@ -764,10 +735,11 @@
       border: 1px solid #1f1f1f;
       border-top: 1px solid #333333;
       border-radius: 6px;
-      padding: 9px 11px;
+      padding: clamp(9px, 1.3dvh, 15px) clamp(11px, 1.2vw, 16px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 0;
     }
 
     .quad-card:hover {
@@ -787,29 +759,29 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding-bottom: 5px;
-      margin-bottom: 6px;
+      padding-bottom: 6px;
+      margin-bottom: 7px;
       background: linear-gradient(to right, rgba(255, 255, 255, 0.15) 0%, transparent 82%) left bottom transparent no-repeat;
       background-size: 100% 1px;
     }
 
-    .quad-title-group { display: flex; align-items: center; gap: 5px; }
-    .quad-title-group span { font-size: 12.5px; }
+    .quad-title-group { display: flex; align-items: center; gap: 6px; }
+    .quad-title-group span { font-size: clamp(12.5px, 1.4dvh, 15px); }
 
     .quad-title-group h3 {
       margin: 0;
       font-family: "Fira Sans Extra Condensed", "Open Sans", sans-serif;
-      font-size: 16px;
+      font-size: clamp(16px, 1.95dvh, 20px);
       color: #fafafa;
       font-weight: 500;
-      letter-spacing: 0.2px;
-      line-height: 1.15;
+      letter-spacing: 0.25px;
+      line-height: 1.12;
     }
 
     .quad-pill {
-      font-size: 10px;
+      font-size: clamp(10px, 1.1dvh, 11.5px);
       font-weight: 300;
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 4px;
       background-color: rgba(255, 255, 255, 0.035);
       color: #c8ccd0;
@@ -820,18 +792,18 @@
 
     .quad-desc {
       margin: 0 0 6px 0;
-      font-size: 11.4px;
+      font-size: clamp(11.3px, 1.3dvh, 13.5px);
       font-weight: 300;
       color: #d6d9dc;
-      line-height: 1.44;
+      line-height: 1.48;
     }
 
     .quad-footer-tag {
-      font-size: 10.3px;
+      font-size: clamp(10.2px, 1.15dvh, 11.8px);
       font-weight: 300;
       color: #9ea4aa;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding-top: 5px;
+      padding-top: 6px;
       margin-top: auto;
     }
 
@@ -841,10 +813,11 @@
       background-color: #1f1f1f;
       border-top: 1px solid #222222;
       border-radius: 6px;
-      padding: 7px 12px;
+      padding: 6px 12px;
       color: #d6d9dc;
       font-size: 11.5px;
       font-weight: 300;
+      flex-shrink: 0;
     }
 
     .footer-inner {
@@ -866,22 +839,31 @@
     .footer-heart { color: #e06c75; font-size: 11.5px; vertical-align: -1px; }
 
     @media (max-width: 1100px) {
+      .container { min-height: auto; }
+      main { display: block; }
       .showcase-grid { grid-template-columns: 1fr 1fr; }
 
       .center-col {
         grid-column: 1 / -1;
         order: -1;
-        max-width: 370px;
+        max-width: 400px;
         width: 100%;
+        height: auto;
         margin: 0 auto;
       }
+
+      .settings-card { height: auto; }
 
       .settings-stage img {
         position: static;
         width: 100%;
         height: auto;
-        max-height: 480px;
+        max-height: 560px;
         object-fit: contain;
+      }
+
+      .side-cards {
+        grid-template-rows: auto;
       }
 
       .btn-group {
@@ -1069,21 +1051,6 @@
           <img src="icon.png" alt="Логотип SvitloAlertChecker" class="app-icon-large" onerror="this.style.display='none';">
           <div class="brand-center-block">
             <h1 class="main-title">SvitloAlertChecker</h1>
-            <div class="brand-slogan">
-              <svg class="svg-flag-icon" viewBox="0 0 24 16">
-                <rect width="24" height="8" fill="#0057b7"/>
-                <rect y="8" width="24" height="8" fill="#ffd700"/>
-              </svg>
-              <span>Безкоштовно</span>
-              <span class="heart-blue">💙</span>
-              <span>Україна</span>
-              <span class="heart-yellow">💛</span>
-              <span>Без реклами</span>
-              <svg class="svg-flag-icon" viewBox="0 0 24 16">
-                <rect width="24" height="8" fill="#0057b7"/>
-                <rect y="8" width="24" height="8" fill="#ffd700"/>
-              </svg>
-            </div>
           </div>
 
           <a href="https://send.monobank.ua/jar/92mWEAz49W" target="_blank" rel="noopener" class="mono-qr-box" title="Посилання на банку Monobank">
@@ -1293,11 +1260,7 @@
         <div class="center-col">
           <div class="settings-card">
             <div class="settings-stage">
-              <img src="screenshots/settings.png" alt="Центр керування SvitloAlertChecker">
-            </div>
-            <div class="settings-footer">
-              <span class="settings-caption">⚙ Центр керування</span>
-              <span class="settings-pill">v5.5.5.7</span>
+              <img src="screenshots/settings2.png" alt="Центр керування SvitloAlertChecker">
             </div>
           </div>
         </div>
