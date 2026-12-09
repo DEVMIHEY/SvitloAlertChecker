@@ -104,17 +104,20 @@
       line-height: 1.38;
       font-weight: 400;
       -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 16px;
     }
 
     .container {
       width: 100%;
-      max-width: 100%;
-      min-height: 100dvh;
-      margin: 0 auto;
-      padding: 8px 14px 8px;
+      max-width: 1320px;
+      margin: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     /* HERO / ШАПКА (У СТИЛІ GETSHAREX.COM) */
@@ -634,19 +637,15 @@
       font-weight: 400;
     }
 
-    /* MAIN НА ВСЮ ШИРИНУ І ВИСОТУ СТОРІНКИ БЕЗ СКРОЛУ */
+    /* ОСНОВНА СІТКА — КОМПАКТНИЙ ПРЯМОКУТНИК ПО ЦЕНТРУ ЕКРАНА */
     main {
-      flex: 1;
-      display: flex;
-      min-height: 0;
+      width: 100%;
     }
 
     .showcase-grid {
       width: 100%;
-      flex: 1;
-      min-height: 0;
       display: grid;
-      grid-template-columns: 1fr clamp(300px, calc((100dvh - 196px) * 0.727), 540px) 1fr;
+      grid-template-columns: 1fr 358px 1fr;
       gap: 10px;
       align-items: stretch;
     }
@@ -665,7 +664,6 @@
       width: 100%;
       height: auto;
       aspect-ratio: 1260 / 528;
-      max-height: clamp(140px, 27.5dvh, 265px);
       object-fit: cover;
       object-position: center bottom;
       border-radius: 5px;
@@ -677,7 +675,6 @@
       flex-direction: column;
       align-items: center;
       min-width: 0;
-      height: 100%;
     }
 
     .settings-card {
@@ -700,6 +697,7 @@
       overflow: hidden;
       flex: 1;
       min-height: 0;
+      aspect-ratio: 396 / 545;
     }
 
     .settings-stage img {
@@ -707,7 +705,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
       display: block;
     }
@@ -717,16 +715,12 @@
       flex-direction: column;
       gap: 8px;
       min-width: 0;
-      height: 100%;
-      min-height: 0;
     }
 
     .side-cards {
       flex: 1;
-      min-height: 0;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: 1fr 1fr;
       gap: 8px;
     }
 
@@ -735,11 +729,10 @@
       border: 1px solid #1f1f1f;
       border-top: 1px solid #333333;
       border-radius: 6px;
-      padding: clamp(9px, 1.3dvh, 15px) clamp(11px, 1.2vw, 16px);
+      padding: 10px 13px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-height: 0;
+      justify-content: flex-start;
     }
 
     .quad-card:hover {
@@ -751,7 +744,7 @@
       grid-column: 1 / -1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
     }
 
     .quad-top {
@@ -766,12 +759,12 @@
     }
 
     .quad-title-group { display: flex; align-items: center; gap: 6px; }
-    .quad-title-group span { font-size: clamp(12.5px, 1.4dvh, 15px); }
+    .quad-title-group span { font-size: 13.5px; }
 
     .quad-title-group h3 {
       margin: 0;
       font-family: "Fira Sans Extra Condensed", "Open Sans", sans-serif;
-      font-size: clamp(16px, 1.95dvh, 20px);
+      font-size: 17px;
       color: #fafafa;
       font-weight: 500;
       letter-spacing: 0.25px;
@@ -779,7 +772,7 @@
     }
 
     .quad-pill {
-      font-size: clamp(10px, 1.1dvh, 11.5px);
+      font-size: 10.5px;
       font-weight: 300;
       padding: 1px 7px;
       border-radius: 4px;
@@ -791,15 +784,15 @@
     }
 
     .quad-desc {
-      margin: 0 0 6px 0;
-      font-size: clamp(11.3px, 1.3dvh, 13.5px);
+      margin: 0 0 8px 0;
+      font-size: 12px;
       font-weight: 300;
       color: #d6d9dc;
-      line-height: 1.48;
+      line-height: 1.44;
     }
 
     .quad-footer-tag {
-      font-size: clamp(10.2px, 1.15dvh, 11.8px);
+      font-size: 10.5px;
       font-weight: 300;
       color: #9ea4aa;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -813,7 +806,7 @@
       background-color: #1f1f1f;
       border-top: 1px solid #222222;
       border-radius: 6px;
-      padding: 6px 12px;
+      padding: 7px 12px;
       color: #d6d9dc;
       font-size: 11.5px;
       font-weight: 300;
@@ -839,8 +832,8 @@
     .footer-heart { color: #e06c75; font-size: 11.5px; vertical-align: -1px; }
 
     @media (max-width: 1100px) {
-      .container { min-height: auto; }
-      main { display: block; }
+      body { display: block; padding: 10px 12px; }
+      .container { margin: 0 auto; }
       .showcase-grid { grid-template-columns: 1fr 1fr; }
 
       .center-col {
