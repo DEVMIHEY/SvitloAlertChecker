@@ -25,7 +25,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SvitloAlertChecker — Повітряна тривога + Графік світла для ПК">
-  <meta name="twitter:description" content="Радар тривог (136 районів), графіки ДТЕК / YASNO / Обленерго, режим Антипанік. Безкоштовно, без реклами.">
+  <meta name="twitter:description" content="Радар тривог (136 районів), графіки ДТЕК / YASNO / Обленерго, режим Антипанік та 8 стилів віджета. Безкоштовно, без реклами.">
   <meta name="twitter:image" content="https://devmihey.github.io/SvitloAlertChecker/screenshots/preview1.png">
 
   <script type="application/ld+json">
@@ -544,10 +544,9 @@
 
     .ms-store-status {
       color: #79c0ff;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: .4px;
-      text-transform: uppercase;
+      letter-spacing: .3px;
     }
 
     /* DISCLAIMER */
@@ -742,7 +741,7 @@
       width: 100%;
       height: auto;
       aspect-ratio: 1260 / 528;
-      max-height: 185px;
+      max-height: 205px;
       object-fit: cover;
       object-position: center bottom;
       border-radius: 8px;
@@ -1236,10 +1235,9 @@
             </div>
             <div class="smartscreen-content">
               <p style="margin:0 0 6px 0;">
-                <strong>Не проблема — програма вже доступна в Microsoft Store, де запуск проходить без попереджень.</strong>
-                Проте рекомендуємо завантажувати найсвіжішу версію саме з GitHub. У Store оновлення виходять рідко, тоді як бази та графіки відключень оновлюються майже через день — це критично для стабільної та точної роботи утиліти.
-                Програма безкоштовна і без реклами — створена для людей 💙💛. Оскільки це незалежний проєкт без дорогого комерційного сертифіката Microsoft, Windows показує стандартне вікно захисту <em>«Windows захистила ваш ПК»</em>.
-                Це штатна безпека Windows для некомерційного ПЗ.
+                <strong>Не проблема</strong> — у Microsoft Store доступна версія <strong>v5.5.5</strong>, де запуск проходить без попереджень.
+                Проте рекомендуємо завантажувати найсвіжішу версію саме з <strong>GitHub</strong>: тут виходять регулярні оновлення, нові стилі та покращення точності графіків.<br>
+                Програма на 100% безкоштовна як у Store, так і на GitHub, без реклами та платних підписок — створена для людей 💙💛. Оскільки це незалежний проєкт без комерційного сертифіката Microsoft, Windows показує стандартне вікно захисту <em>«Windows захистила ваш ПК»</em> — це штатна безпека Windows для незалежного ПЗ.
               </p>
               <strong>Запуск у 2 швидкі кліки:</strong>
               <ol class="smartscreen-steps">
@@ -1258,7 +1256,7 @@
         </a>
 
         <div class="download-cell">
-          <a href="https://github.com/DEVMIHEY/SvitloAlertChecker/releases/latest" target="_blank" rel="noopener" class="btn btn-main-wide" title="Завантажити SvitloAlertChecker.exe">
+          <a href="https://github.com/DEVMIHEY/SvitloAlertChecker/releases/latest" target="_blank" rel="noopener" class="btn btn-main-wide" title="Завантажити SvitloAlertChecker.exe (найсвіжіша версія)">
             <svg class="dl-icon" viewBox="0 0 20 20" fill="currentColor">
               <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/>
             </svg>
@@ -1267,13 +1265,13 @@
           </a>
         </div>
 
-        <!-- MICROSOFT STORE: ДОСТУПНО -->
+        <!-- MICROSOFT STORE: v5.5.5 -->
         <a href="https://apps.microsoft.com/detail/9NCQDR52G54K"
            target="_blank"
            rel="noopener noreferrer"
            class="ms-store-btn"
-           title="Завантажити SvitloAlertChecker з Microsoft Store"
-           aria-label="SvitloAlertChecker — доступно в Microsoft Store">
+           title="Версія v5.5.5 у Microsoft Store (найсвіжіша версія — на GitHub)"
+           aria-label="SvitloAlertChecker v5.5.5 в Microsoft Store">
           <svg class="ms-store-logo" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
             <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
@@ -1281,7 +1279,7 @@
             <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
           </svg>
           <span>Microsoft Store</span>
-          <span class="ms-store-status">ДОСТУПНО</span>
+          <span class="ms-store-status">v5.5.5</span>
         </a>
 
         <a href="https://github.com/DEVMIHEY/SvitloAlertChecker" target="_blank" rel="noopener" class="btn btn-repo-icon" title="Репозиторій на GitHub">
@@ -1305,10 +1303,10 @@
           <div class="disclaimer-dropdown" data-nosnippet>
             <p><strong>SvitloAlertChecker</strong> — незалежний проєкт, який створюється та підтримується однією людиною — DEV MIHEY. Не є офіційним продуктом ДТЕК, YASNO, Обленерго чи державних органів.</p>
             <p><strong>Про розробника.</strong> За проєктом немає команди, компанії чи корпоративного бюджету. Уся розробка, оновлення та підтримка здійснюються власним часом, роботою та ентузіазмом автора.</p>
-            <p><strong>Безкоштовність.</strong> Проєкт залишається безкоштовним і без реклами. Посилання на банку Monobank не означає, що проводиться обов'язковий збір коштів. Підтримка автора є виключно добровільною.</p>
+            <p><strong>Безкоштовність.</strong> Проєкт залишається безкоштовним і без реклами. Жодних платних підписок чи фінансових зобов'язань для користувачів немає. Посилання на банку Monobank не означає, що проводиться обов'язковий збір коштів. Підтримка автора є виключно добровільною.</p>
             <p><strong>Джерела інформації.</strong> Дані про <strong>графіки відключень електроенергії</strong> та <strong>повітряні тривоги</strong> отримуються зі сторонніх відкритих джерел та API. Автор не є співробітником ДТЕК, YASNO чи Обленерго, не керує електромережами та не впливає на стабільність офіційних баз.</p>
             <p><strong>Обмеження відповідальності.</strong> Програма надається за принципом «AS IS» (як є). Автор не гарантує 100% точність інформації щодо світла та тривог, безперервність роботи сторонніх API та відсутність затримок або розбіжностей у даних. Автор не несе відповідальності за можливі наслідки використання отриманої інформації.</p>
-            <p><strong>Політика конфіденційності (Privacy Policy):</strong> Застосунок SvitloAlertChecker використовує анонімну телеметрію активності виключно для підрахунку кількості активних користувачів і стабільності роботи. Програма не збирає, не зберігає та не передає третім особам жодних персональних даних (імен, електронних адрес, точного місцезнаходження чи вмісту файлів). Налаштування регіону та черги зберігаються локально на пристрої користувача.</p>
+            <p><strong>Конфіденційність:</strong> Програма не збирає, не зберігає і не передає жодних особистих даних користувачів. Усі налаштування зберігаються виключно локально на вашому пристрої.</p>
             <p><strong>Важливо.</strong> SvitloAlertChecker — допоміжний інструмент. У критичних ситуаціях завжди перевіряйте інформацію через офіційні джерела та канали оповіщення.</p>
             <p class="disclaimer-thanks">💛💙 Дякую кожному, хто користується програмою, поширює її та надсилає конструктивні ідеї. Саме ваші відгуки допомагають робити наступні оновлення кращими.</p>
           </div>
@@ -1377,7 +1375,7 @@
                 <div class="quad-title-group"><span>⚡</span><h3>Графіки без збоїв</h3></div>
                 <span class="quad-pill">ДТЕК · YASNO</span>
               </div>
-              <p class="quad-desc"><strong>Прямі джерела та дзеркала.</strong> Автоматичний або надійний <strong>ручний вибір джерела</strong>, точний вибір черги <strong>(1.1–6.2)</strong>, перемикання <strong>6 або 24 години</strong> в один клік, динамічний таймер зворотного відліку та зручна позначка <strong>«Завтра ⚡»</strong> при публікації свіжого розкладу.</p>
+              <p class="quad-desc"><strong>Прямі джерела та дзеркала.</strong> Автоматичний або надійний <strong>ручний вибір джерела</strong>, точний вибір черги <strong>(1.1–6.2)</strong>, перемикання <strong>6 або 24 години</strong> в один клік, динамічний 5-хвилинний таймер зворотного відліку та зручна позначка <strong>«Завтра ⚡»</strong> при публікації свіжого розкладу.</p>
             </div>
             <div class="quad-footer-tag">⏱️ Оновлення кожні 5 хв · Розклад на сьогодні та завтра</div>
           </div>
@@ -1396,12 +1394,12 @@
           <div class="quad-card span-2">
             <div>
               <div class="quad-top">
-                <div class="quad-title-group"><span>🧘</span><h3>Режим «Антипанік» та прозора панель</h3></div>
+                <div class="quad-title-group"><span>🧘</span><h3>Режим «Антипанік» та Click-Through</h3></div>
                 <span class="quad-pill">Тільки іконки</span>
               </div>
-              <p class="quad-desc"><strong>Максимальний спокій та ергономіка.</strong> Режим «Антипанік» ховає зайві елементи з екрана, залишаючи лише компактні іконки у треї, 5-секундне сповіщення при тривозі та коротке нагадування за 30 і 5 хв до зміни світла.<br>Віджет працює <strong>поверх усіх вікон</strong> із плавною прозорістю та наскрізним кліком (у «Основі»): панель не перекриває роботу, кодинг та ігри.</p>
+              <p class="quad-desc"><strong>Максимальний спокій та ергономіка.</strong> Спеціальний режим для тих, кого втомлюють зайві вікна на екрані: у треї з'являються 2 компактні іконки. Тривога спливає лише на <strong>5 секунд</strong>, а розклад світла — коротким віконцем на <strong>3 секунди за 30 та 5 хвилин</strong> до вимкнення чи подачі струму.<br>Режим <strong>Click-Through (наскрізний клік)</strong> дозволяє закріпити віджет поверх усіх програм: курсор миші проходить крізь нього, тому панель не заважає геймінгу, кодингу та повсякденній роботі.</p>
             </div>
-            <div class="quad-footer-tag">🎮 Поверх усіх вікон · Наскрізний клік · Мінімум відволікань</div>
+            <div class="quad-footer-tag">🎮 Поверх усіх вікон · Наскрізний клік · Розумне приглушення</div>
           </div>
         </div>
       </div>
@@ -1420,27 +1418,27 @@
 
       <div class="side-col">
         <div class="preview-card">
-          <img src="screenshots/preview2.gif" alt="SvitloAlertChecker — відбій, 8 стилів віджета та анімація">
+          <img src="screenshots/preview2.gif" alt="SvitloAlertChecker — анімація роботи віджета на робочому столі">
         </div>
         <div class="side-cards">
           <div class="quad-card">
             <div>
               <div class="quad-top">
-                <div class="quad-title-group"><span>🎨</span><h3>8 стилів та позиція</h3></div>
+                <div class="quad-title-group"><span>🎨</span><h3>Стилі та позиція</h3></div>
                 <span class="quad-pill">8 стилів · 85–175%</span>
               </div>
-              <p class="quad-desc"><strong>Індивідуальний вигляд.</strong> <strong>Основа ❤️</strong> та 7 компактних міні-віджетів (<strong>Лінія</strong>, <strong>Капсули</strong>, <strong>Кільце</strong>, <strong>Точки</strong>, <strong>Міні-пігулка</strong>, <strong>Смужка</strong>, <strong>Тікер</strong>). Режими <strong>Стовпчик / Рядок</strong>, масштаб <strong>85–175%</strong>, прозорість <strong>10–90%</strong>, перетягування на будь-який монітор та спалах <strong>Спалах екрана</strong>.</p>
+              <p class="quad-desc"><strong>Індивідуальний вигляд.</strong> 8 фірмових стилів: <strong>Основа</strong>, <strong>Голка</strong>, <strong>Капсули годин</strong>, <strong>Ф'южн</strong>, <strong>Крапки</strong>, <strong>Мі-мі-мі</strong>, <strong>Вертикаль</strong> та <strong>Візитка</strong>. Режими <strong>Стовпчик / Рядок</strong>, масштабування <strong>85–175%</strong>, прозорість <strong>10–90%</strong> та спалах <strong>Flash Screen</strong>.</p>
             </div>
-            <div class="quad-footer-tag">✨ Світловий спалах по краях екрана · Снігопад</div>
+            <div class="quad-footer-tag">✨ Світловий спалах по краях екрана · Зручне дзеркалювання</div>
           </div>
 
           <div class="quad-card">
             <div>
               <div class="quad-top">
-                <div class="quad-title-group"><span>🔊</span><h3>Звуки та тихий режим</h3></div>
-                <span class="quad-pill">Щедрик · .wav</span>
+                <div class="quad-title-group"><span>🔊</span><h3>Звуки, Тихий режим та .wav</h3></div>
+                <span class="quad-pill">Тихий · .wav</span>
               </div>
-              <p class="quad-desc"><strong>Гнучке аудіосповіщення.</strong> Окремі звукові сигнали на <strong>Жовту загрозу</strong>, <strong>Червону тривогу</strong>, відбій та світло. Системний <strong>Beep</strong>, <strong>«Щедрик»</strong> або власні <span class="quad-code">.wav</span> файли, плюс налаштування <strong>Тихого режиму</strong> за розкладом (наприклад, звук тривог лише у будні 08:00–17:00).</p>
+              <p class="quad-desc"><strong>Гнучке аудіосповіщення.</strong> <strong>Тихий режим</strong> (робочий розклад або лише тривоги), окремі сигнали на <strong>Жовту</strong> та <strong>Червону</strong> загрози і <strong>Відбій</strong>. Системний <strong>Beep</strong>, мелодія <strong>«Щедрик»</strong> або власні файли <span class="quad-code">.wav</span> у папці утиліти.</p>
             </div>
             <div class="quad-footer-tag">📁 <span class="quad-code">alert_red</span> · <span class="quad-code">alert_clear</span> · <span class="quad-code">light_soon</span></div>
           </div>
@@ -1451,9 +1449,9 @@
                 <div class="quad-title-group"><span>📸</span><h3>Скрін у 1 клік, оператори та оновлення</h3></div>
                 <span class="quad-pill">Portable .exe</span>
               </div>
-              <p class="quad-desc"><strong>Повний комфорт та автономність.</strong> Вбудована кнопка камери миттєво генерує стильну картку розкладу світла та стану тривог і копіює її у буфер обміну — діліться графіком із рідними чи в робочих чатах (<span class="quad-code">Ctrl+V</span> у Telegram, Viber, Slack).<br>Підтримка <strong>ДТЕК</strong>, <strong>YASNO</strong>, <strong>ЦЕК</strong> та всіх регіональних <strong>Обленерго України</strong>. Один портативний <span class="quad-code">.exe</span> файл без інсталяції, автозапуск Windows та автоматичне оновлення з GitHub у 1 клік.</p>
+              <p class="quad-desc"><strong>Повний комфорт та автономність.</strong> Вбудована кнопка камери миттєво генерує стильну картку розкладу світла та стану тривог і копіює її у буфер обміну — діліться графіком із рідними чи в робочих чатах (<span class="quad-code">Ctrl+V</span> у Telegram, Viber, Slack).<br>Підтримка <strong>ДТЕК</strong>, <strong>YASNO</strong>, <strong>ЦЕК</strong> та всіх регіональних <strong>Обленерго України</strong>. Один портативний <span class="quad-code">.exe</span> файл без інсталяції, без сміття в системному реєстрі, автозапуск Windows та автоматичне оновлення з GitHub у 1 клік.</p>
             </div>
-            <div class="quad-footer-tag">🚀 Портативний .exe · Без реклами · Автооновлення в 1 клік</div>
+            <div class="quad-footer-tag">🚀 Портативний .exe · 100% безкоштовно та без реклами · Автооновлення</div>
           </div>
         </div>
       </div>
