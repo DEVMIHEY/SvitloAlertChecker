@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#242424">
   <title>Повітряна тривога та графік відключень світла для ПК — SvitloAlertChecker</title>
-  <meta name="description" content="Повітряна тривога по 136 районах і графіки відключень світла ДТЕК, YASNO, ЦЕК та Обленерго на робочому столі Windows. Безкоштовно, без реклами.">
+  <meta name="description" content="Миттєва повітряна тривога з офіційного API map.ukrainealarm.com (усі області й громади) та графіки світла ДТЕК, YASNO, ЦЕК, Обленерго для Windows. Безкоштовно, без реклами.">
   <meta name="keywords" content="повітряна тривога пк, графік відключень світла windows, SvitloAlertChecker, AlertChecker, SvitloChecker, радар тривог, ДТЕК графік, YASNO, ЦЕК, обленерго, антипанік">
   <meta name="author" content="DEV MIHEY">
   <meta name="application-name" content="SvitloAlertChecker">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://devmihey.github.io/SvitloAlertChecker/">
   <meta property="og:title" content="SvitloAlertChecker — Повітряна тривога + Графік відключень світла для ПК">
-  <meta property="og:description" content="Радар тривог (136 районів), графіки ДТЕК / YASNO / Обленерго, режим Антипанік, скрін розкладу в 1 клік і 8 стилів віджета для Windows.">
+  <meta property="og:description" content="Миттєві тривоги 1-в-1 як на телефоні (офіційне API ukrainealarm.com), усі області й громади, графіки ДТЕК / YASNO / Обленерго, Антипанік, тихий режим за розкладом і 8 стилів віджета.">
   <meta property="og:image" content="https://devmihey.github.io/SvitloAlertChecker/screenshots/preview1.png">
   <meta property="og:image:width" content="1260">
   <meta property="og:image:height" content="528">
@@ -25,7 +25,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SvitloAlertChecker — Повітряна тривога + Графік світла для ПК">
-  <meta name="twitter:description" content="Радар тривог (136 районів), графіки ДТЕК / YASNO / Обленерго, режим Антипанік та 8 стилів віджета. Безкоштовно, без реклами.">
+  <meta name="twitter:description" content="Миттєві тривоги 1-в-1 як на телефоні (офіційне API ukrainealarm.com), усі області й громади, графіки ДТЕК / YASNO / Обленерго, Антипанік та 8 стилів віджета.">
   <meta name="twitter:image" content="https://devmihey.github.io/SvitloAlertChecker/screenshots/preview1.png">
 
   <script type="application/ld+json">
@@ -46,9 +46,9 @@
         "url": "https://devmihey.github.io/SvitloAlertChecker/",
         "operatingSystem": "Windows 10, Windows 11",
         "applicationCategory": "UtilitiesApplication",
-        "softwareVersion": "5.5.5.7",
+        "softwareVersion": "6.2.0.0",
         "inLanguage": "uk",
-        "description": "Повітряна тривога по 136 районах та графік відключень світла (ДТЕК, YASNO, ЦЕК, Обленерго) для ПК (Windows).",
+        "description": "Миттєва повітряна тривога з офіційного API map.ukrainealarm.com (усі області, райони й громади) та графік відключень світла (ДТЕК, YASNO, ЦЕК, Обленерго) для ПК (Windows).",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "UAH" },
         "author": { "@type": "Person", "name": "DEV MIHEY", "url": "https://devmihey.itch.io/" },
         "downloadUrl": "https://github.com/DEVMIHEY/SvitloAlertChecker/releases/latest",
@@ -782,6 +782,27 @@
       flex-shrink: 0;
     }
 
+    .ua-alarm-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .ua-alarm-badge:hover { transform: scale(1.12); }
+
+    .quad-pill-link {
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quad-pill-link:hover {
+      background-color: rgba(255, 123, 114, 0.14);
+      color: #ff9e96;
+      border-color: rgba(255, 123, 114, 0.3);
+    }
+
     .quad-desc {
       margin: 0 0 8px 0;
       font-size: 12px;
@@ -1060,8 +1081,8 @@
       </div>
 
       <div class="seo-hidden-text">
-        Україна: усі області та 136 районів, жовта й червона тривоги, режим Антипанік.
-        ДТЕК, YASNO, ЦЕК, Обленерго — графіки відключень світла, 8 стилів оформлення та скрін розкладу для Windows.
+        Україна: усі області, райони та громади, усі види тривог 1-в-1 як на телефоні (офіційне API map.ukrainealarm.com), миттєві сповіщення, режим Антипанік.
+        ДТЕК, YASNO, ЦЕК, Обленерго — графіки відключень світла, тихий режим за розкладом, 8 стилів оформлення та скрін розкладу для Windows.
       </div>
 
       <div class="btn-group">
@@ -1081,7 +1102,7 @@
             <svg class="dl-icon" viewBox="0 0 20 20" fill="currentColor">
               <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/>
             </svg>
-            <span>Завантажити <strong id="appVersion">v5.5.5.7</strong></span>
+            <span>Завантажити <strong id="appVersion">v6.2.0.0</strong></span>
             <span class="dl-count" title="Завантажень з GitHub Releases"><strong id="gh-downloads-count">450+</strong></span>
           </a>
         </div>
@@ -1228,12 +1249,20 @@
             <div class="quad-card">
               <div>
                 <div class="quad-top">
-                  <div class="quad-title-group"><span>🛡️</span><h3>136 районів</h3></div>
-                  <span class="quad-pill">Жовта / Червона</span>
+                  <div class="quad-title-group">
+                    <a href="https://map.ukrainealarm.com/" target="_blank" rel="noopener" class="ua-alarm-badge" title="Офіційне API Повітряних тривог — map.ukrainealarm.com" aria-label="map.ukrainealarm.com">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+                        <path d="M12 2.2L4.2 5.4v5.7c0 5.1 3.3 9.7 7.8 11.1 4.5-1.4 7.8-6 7.8-11.1V5.4L12 2.2z" fill="#e53935" stroke="#ff8a80" stroke-width="1.4"/>
+                        <path d="M12 7.2v5.3m0 3.1h.01" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                      </svg>
+                    </a>
+                    <h3>Миттєві тривоги</h3>
+                  </div>
+                  <a href="https://map.ukrainealarm.com/" target="_blank" rel="noopener" class="quad-pill quad-pill-link" title="Офіційне API map.ukrainealarm.com">ukrainealarm.com ↗</a>
                 </div>
-                <p class="quad-desc">Моніторинг району чи всієї області, жовта й червона тривоги, відбій та кнопка + для кількох регіонів.</p>
+                <p class="quad-desc">Офіційне API Повітряних тривог — 1-в-1 як на телефоні: усі області, громади та всі види тривог.</p>
               </div>
-              <div class="quad-footer-tag">Радар кожні 3 сек · Без хибних вікон</div>
+              <div class="quad-footer-tag">Миттєво (WebSocket) · Мультирегіони +</div>
             </div>
 
             <div class="quad-card span-2">
@@ -1277,11 +1306,11 @@
               <div>
                 <div class="quad-top">
                   <div class="quad-title-group"><span>🔊</span><h3>Звуки та Тихий режим</h3></div>
-                  <span class="quad-pill">Щедрик · .wav</span>
+                  <span class="quad-pill">Розклад · .wav</span>
                 </div>
                 <p class="quad-desc">Тихий режим за розкладом або лише тривоги. Сигнали тривоги й відбою, Beep, «Щедрик» або власні .wav файли.</p>
               </div>
-              <div class="quad-footer-tag">alert_red · alert_clear · light_soon</div>
+              <div class="quad-footer-tag">Доступний розклад · Власні .wav · Щедрик</div>
             </div>
 
             <div class="quad-card span-2">
