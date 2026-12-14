@@ -1,3 +1,4 @@
+🌐 Офіційний сайт: https://devmihey.github.io/SvitloAlertChecker/
 <div align="center">
 
 <img src="icon.png" width="88" height="88" alt="SvitloAlertChecker Logo" />
