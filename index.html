@@ -1120,7 +1120,7 @@
         </div>
 
         <div class="btn-side-center">
-          <a href="https://github.com/DEVMIHEY/SvitloAlertChecker/releases/latest" target="_blank" rel="noopener" class="btn-main-wide" title="Завантажити SvitloAlertChecker.exe (найсвіжіша версія)">
+          <a id="downloadBtn" href="https://github.com/DEVMIHEY/SvitloAlertChecker/releases/latest" class="btn-main-wide" title="Завантажити SvitloAlertChecker.exe (найсвіжіша версія)">
             <svg class="dl-icon" viewBox="0 0 20 20" fill="currentColor">
               <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/>
             </svg>
@@ -1358,12 +1358,23 @@
   </div>
 
   <script>
-    // ВЕРСІЯ + ЛІЧИЛЬНИК ЗАВАНТАЖЕНЬ З GITHUB RELEASES
+    // ВЕРСІЯ + ЛІЧИЛЬНИК + ПРЯМЕ ЗАВАНТАЖЕННЯ .EXE З GITHUB RELEASES
     (function () {
       var OWNER = 'DEVMIHEY', REPO = 'SvitloAlertChecker';
-      var CACHE_KEY = 'gh_stats_v1', TTL = 60 * 60 * 1000;
+      var FALLBACK_URL = 'https://github.com/' + OWNER + '/' + REPO + '/releases/latest';
+      var CACHE_KEY = 'gh_stats_v2', TTL = 60 * 60 * 1000;
       var verEl = document.getElementById('appVersion');
       var cntEl = document.getElementById('gh-downloads-count');
+      var dlBtn = document.getElementById('downloadBtn');
+      var directUrl = null;
+      var loadingClick = false;
+
+      function pickExeAsset(release) {
+        if (!release || !Array.isArray(release.assets)) return null;
+        return release.assets.find(function (a) {
+          return a && a.name && /\.exe$/i.test(a.name) && a.browser_download_url;
+        }) || null;
+      }
 
       function animateCount(el, to) {
         var from = parseInt(el.textContent, 10) || 0;
@@ -1381,11 +1392,51 @@
       function apply(s) {
         if (s.tag && verEl) verEl.textContent = s.tag;
         if (s.total > 0 && cntEl) animateCount(cntEl, s.total);
+        if (s.dlUrl && dlBtn) {
+          directUrl = s.dlUrl;
+          dlBtn.href = s.dlUrl;
+          dlBtn.setAttribute('download', s.dlName || '');
+        }
+      }
+
+      function triggerDownload(url, name) {
+        var a = document.createElement('a');
+        a.href = url;
+        if (name) a.setAttribute('download', name);
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      if (dlBtn) {
+        dlBtn.addEventListener('click', function (e) {
+          if (directUrl) return;
+          e.preventDefault();
+          if (loadingClick) return;
+          loadingClick = true;
+          fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/releases/latest')
+            .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+            .then(function (latest) {
+              var exe = pickExeAsset(latest);
+              if (exe) {
+                directUrl = exe.browser_download_url;
+                dlBtn.href = directUrl;
+                triggerDownload(directUrl, exe.name);
+              } else {
+                window.location.href = FALLBACK_URL;
+              }
+            })
+            .catch(function () {
+              window.location.href = FALLBACK_URL;
+            })
+            .finally(function () { loadingClick = false; });
+        });
       }
 
       try {
         var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-        if (c && Date.now() - c.t < TTL) { apply(c); return; }
+        if (c && Date.now() - c.t < TTL && c.dlUrl) { apply(c); return; }
       } catch (e) {}
 
       fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/releases?per_page=100')
@@ -1397,7 +1448,14 @@
             (rel.assets || []).forEach(function (a) { total += a.download_count || 0; });
           });
           var latest = releases.find(function (r) { return !r.draft && !r.prerelease; });
-          var s = { total: total, tag: latest ? latest.tag_name : null, t: Date.now() };
+          var exe = pickExeAsset(latest);
+          var s = {
+            total: total,
+            tag: latest ? latest.tag_name : null,
+            dlUrl: exe ? exe.browser_download_url : null,
+            dlName: exe ? exe.name : '',
+            t: Date.now()
+          };
           apply(s);
           try { localStorage.setItem(CACHE_KEY, JSON.stringify(s)); } catch (e) {}
         })
